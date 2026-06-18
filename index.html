@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tax Nyaman — Aplikasi Pajak UMKM</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD4klEQVR4nN1WW2gcZRT+zj/33e0maS4mu43aNJqqhVoCFkHQCCoo4pPQUvIgvvnsnQpCfRAUBJ+CQsBWUFoUvGDRipf6UEUMtdAKvVhbyMbdzSa7m92dmd3//48Ps7lssqsGyUM9zMPMmcP5zjnfnG9+YmZspYktzX5DATDaj9r8L0k16+hGkCBQ2xhaRzIDzB1ilwMIoNaIugyUkp6TWH7fGeDfm2b1e/a8bTh/5C9eypxl8FMPviTIIGoZ+/oR+fXGfFEJgfYjJSiF3qSIe3a5unj029f/LF2/I3XP5ey5/uTQkl/sjvczM61pcBVAawiBI+/NHv++2BU3lObWzGBAEMIG7rzF+uCV3a7tGcIu1YqGMAuVnGvFpGpsLGl9B3XFdcl1yVqz5iaqaBZEzMyMMxf8dz7PPPPE4G2p8fFd9w/0DN5310MNGSZj2wEQdeAgYqfqy7kFaQgw4NrCs4Uf6qCuQdAajkXvn8pNfVboiuPEq6NjwwkAMxfl4elrByf6Jx9JRgWttdWnCDfumaNpd+eQOzLk5ovh1KdzhaVgJOWODLmjaTcRoxcOpvaOOPNlfu3YrFRKs/7pt9ypX/LfnM2uZmkL0OyDoRkNxZoxfXL+5Xcz01/Ma0bYYM1460TmWjY48nQ64dLpc/6xr3KChG0a3XEz4bZfqfUARBDLV9wVfT2W5whBTX+5imenru/dlZx8uEcpvP1xvlCux1zRkNAdvva/kwrNkKplT7oTxtczlY9+yD13YMfYsJUpyDc/nAU0ETp815vUIma4pnH0y4JrGYcnUzGHTv5cOf7dQjJmKL35DjqZbZJmntjX8+QDXQtL6kpGCkGdBOGfAWjDPRGIwIznD6SH+0zmJmebBmCGIFJrSlMMQaQ1CGBGX5fz4qHBaqCEIL/efkZtAJihNBhwLNQC6dnEgNZghmdzNZCW2exDaX783t5H9yfyxcbdox7QjmnubIVy+OOF0kI5XPEsLoVnzhdn8/6KR2ueL4Wnf13slKRFrplBhMtz8mqO9t9OSY8ilSvVdLaobFPcOmBEHs0cjZ4oooak0qZBG1e5Zf0iOaqFPHOFSzWdKXC6F9WQJvaINz7Ru1Po3Sb9OocNkfC4WIMlcFM3ZUsccyi7qB8bt/aNmJpbCG/hINLBHb3GnpuZiMo+QomKD8dCejt2DqISUNITlQBLPvdvE8mYyJa4EqBSo4FuUaotl7k258Y/mtS63mBDUCVgywABlkkgJuDSnB5LibJPjhmpJhuCqiFbBgxBhoBjbdCerT54tZfAiAxe/oHTGk+0Yk3vSjSADseKLe/gxjnZ/X8B/gII5RsZ3CODHAAAAABJRU5ErkJggg==">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #1e40af;
+    --primary-light: #3b82f6;
+    --success: #059669;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+.container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+/* ===================== AUTH SCREEN ===================== */
+#authScreen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 20px;
+}
+.auth-container {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 40px;
+    width: 100%;
+    max-width: 480px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+.auth-header { text-align: center; margin-bottom: 30px; }
+.auth-header .logo-icon {
+    width: 140px; height: 140px; object-fit: contain; margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 20px; display: block;
+    margin-left: auto; margin-right: auto; padding: 8px;
+}
+.auth-header .logo-icon i { font-size: 2.5rem; color: white; }
+.auth-header h1 { font-size: 1.8rem; color: var(--primary); margin-bottom: 6px; }
+.auth-header p { color: var(--text-light); font-size: 0.95rem; }
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 24px; background: var(--bg); padding: 6px; border-radius: 12px; }
+.auth-tabs button { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.3s; font-size: 0.9rem; background: transparent; color: var(--text-light); }
+.auth-tabs button.active { background: var(--primary); color: white; }
+.auth-form { display: none; }
+.auth-form.active { display: block; animation: fadeIn 0.3s ease; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px; border: 2px solid var(--border); border-radius: 12px;
+    font-size: 1rem; font-family: inherit; transition: all 0.3s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+.btn {
+    padding: 14px 24px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.3s; font-size: 0.95rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: #1e3a8a; transform: translateY(-1px); }
+.btn-success { background: var(--success); color: white; }
+.btn-success:hover { background: #047857; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-secondary { background: var(--bg); color: var(--text); border: 2px solid var(--border); }
+.btn-secondary:hover { background: var(--border); }
+.btn-sm { padding: 8px 16px; font-size: 0.85rem; width: auto; }
+.error-msg { color: var(--danger); font-size: 0.85rem; margin-top: 6px; display: none; }
+
+/* ===================== MAIN APP ===================== */
+#mainApp { display: none; }
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white; padding: 24px 20px; border-radius: 0 0 24px 24px;
+    margin-bottom: 24px; box-shadow: 0 10px 40px rgba(30,64,175,0.2);
+}
+.header-content { display: flex; align-items: center; gap: 20px; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+header img { width: 140px; height: 140px; object-fit: contain; border-radius: 16px; background: white; padding: 8px; }
+header h1 { font-size: 1.8rem; margin-bottom: 4px; }
+header p { opacity: 0.9; font-size: 1rem; }
+.header-user { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.header-user-info { text-align: right; }
+.header-user-info .name { font-weight: 600; font-size: 0.95rem; }
+.header-user-info .email { font-size: 0.8rem; opacity: 0.8; }
+.logout-btn { background: rgba(255,255,255,0.2); color: white; border: none; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 0.85rem; transition: all 0.3s; }
+.logout-btn:hover { background: rgba(255,255,255,0.3); }
+
+.rules-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.rule-tag { background: rgba(255,255,255,0.2); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; backdrop-filter: blur(10px); }
+
+nav {
+    display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap;
+    background: var(--card); padding: 8px; border-radius: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 10px; z-index: 100;
+}
+nav button { padding: 10px 16px; border: none; background: transparent; color: var(--text-light); border-radius: 12px; cursor: pointer; font-weight: 600; transition: all 0.3s; font-size: 0.9rem; }
+nav button:hover { background: var(--bg); color: var(--primary); }
+nav button.active { background: var(--primary); color: white; }
+
+.section { display: none; animation: fadeIn 0.4s ease; }
+.section.active { display: block !important; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.card {
+    background: var(--card); border-radius: 16px; padding: 24px;
+    margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border: 1px solid var(--border);
+}
+.card-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 16px; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.summary-card {
+    background: var(--card); border-radius: 16px; padding: 20px;
+    border-left: 4px solid var(--primary); box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.summary-card.success { border-left-color: var(--success); }
+.summary-card.warning { border-left-color: var(--warning); }
+.summary-card.danger { border-left-color: var(--danger); }
+.summary-label { font-size: 0.85rem; color: var(--text-light); margin-bottom: 6px; }
+.summary-value { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: var(--bg); font-weight: 700; color: var(--text-light); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
+tr:hover { background: var(--bg); }
+
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; }
+.badge-gray { background: #f1f5f9; color: var(--text-light); }
+.badge-orange { background: #fef3c7; color: var(--warning); }
+.badge-green { background: #d1fae5; color: var(--success); }
+.badge-red { background: #fee2e2; color: var(--danger); }
+.badge-blue { background: #dbeafe; color: var(--primary); }
+
+.chart-container { position: relative; height: 350px; margin-top: 20px; }
+
+.guide-item {
+    padding: 20px 24px; margin-bottom: 16px; background: var(--card);
+    border-radius: 12px; border: 1px solid var(--border); transition: box-shadow 0.3s ease;
+}
+.guide-item:hover { box-shadow: 0 4px 16px rgba(30,64,175,0.08); }
+.guide-item h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--primary); font-weight: 700; }
+.guide-item p, .guide-item ul { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+.guide-item ul { padding-left: 20px; margin-top: 8px; }
+.guide-item li { margin-bottom: 8px; }
+.guide-number {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; background: var(--primary); color: white;
+    border-radius: 50%; font-size: 0.85rem; font-weight: 700; margin-right: 10px;
+}
+
+.simulation-table input { width: 100%; padding: 8px; border: 2px solid var(--border); border-radius: 8px; font-size: 0.9rem; }
+
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.status-dot.green { background: var(--success); }
+.status-dot.orange { background: var(--warning); }
+.status-dot.red { background: var(--danger); }
+.status-dot.gray { background: #94a3b8; }
+
+.profile-preview {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+    border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-bottom: 20px;
+}
+.profile-preview h4 { color: var(--primary); margin-bottom: 8px; }
+.profile-preview p { margin: 4px 0; font-size: 0.9rem; color: var(--text); }
+.profile-preview .label { color: var(--text-light); font-size: 0.8rem; }
+
+.section-divider { border-top: 2px solid var(--border); margin: 24px 0; padding-top: 16px; }
+.section-divider h3 { font-size: 1rem; color: var(--primary); margin-bottom: 12px; }
+
+.empty-state { text-align: center; padding: 40px; color: var(--text-light); }
+.action-btns { display: flex; gap: 8px; }
+
+.tips-box {
+    background: #eff6ff; border: 1px solid #bfdbfe;
+    border-radius: 12px; padding: 16px; margin-top: 16px;
+}
+.tips-box h4 { color: var(--primary); margin-bottom: 8px; }
+.tips-box ul { margin-left: 18px; color: var(--text-light); }
+.tips-box li { margin-bottom: 6px; }
+
+.report-header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 20px; margin-bottom: 30px; }
+.report-header h2 { color: var(--primary); font-size: 1.5rem; }
+.report-section { margin-bottom: 24px; }
+.report-section h3 { background: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: 1rem; margin-bottom: 12px; }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.report-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+
+.bukti-potong-container {
+    border: 2px solid var(--primary); border-radius: 16px; padding: 32px;
+    background: white; max-width: 800px; margin: 0 auto;
+}
+.bukti-header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 20px; margin-bottom: 24px; }
+.bukti-header h2 { color: var(--primary); font-size: 1.3rem; }
+.bukti-header p { font-size: 0.85rem; color: var(--text-light); margin-top: 4px; }
+.bukti-section { margin-bottom: 20px; }
+.bukti-section h4 { background: #eff6ff; padding: 8px 14px; border-radius: 8px; font-size: 0.95rem; margin-bottom: 12px; color: var(--primary); }
+.bukti-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.9rem; }
+.bukti-row.total { font-weight: 700; font-size: 1rem; border-top: 2px solid var(--primary); border-bottom: none; margin-top: 8px; padding-top: 12px; }
+
+/* Payment Buttons */
+.btn-pay {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: white; border: none; padding: 8px 14px;
+    border-radius: 10px; font-weight: 600; font-size: 0.8rem;
+    cursor: pointer; transition: all 0.3s; display: inline-flex;
+    align-items: center; gap: 6px;
+}
+.btn-pay:hover { background: linear-gradient(135deg, #047857 0%, #059669 100%); transform: translateY(-1px); }
+
+.btn-confirm-pay {
+    background: var(--bg); color: var(--text); border: 2px solid var(--border);
+    padding: 6px 12px; border-radius: 10px; font-weight: 600; font-size: 0.75rem;
+    cursor: pointer; transition: all 0.3s; display: inline-flex;
+    align-items: center; gap: 6px; margin-top: 6px;
+}
+.btn-confirm-pay:hover { background: var(--border); border-color: var(--primary-light); color: var(--primary); }
+
+/* Modal / Popup */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5); z-index: 1000; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.active { display: flex; }
+.modal-box {
+    background: var(--card); border-radius: 20px; padding: 32px;
+    max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: modalFadeIn 0.3s ease;
+}
+@keyframes modalFadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+.modal-box h3 { color: var(--primary); font-size: 1.2rem; margin-bottom: 16px; }
+.modal-box .modal-info { background: var(--bg); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.modal-box .modal-info p { margin: 6px 0; font-size: 0.95rem; }
+.modal-box .modal-info .label { color: var(--text-light); font-size: 0.85rem; }
+.modal-box .modal-info .value { font-weight: 600; color: var(--text); }
+.modal-box .modal-warning {
+    background: #fef3c7; border: 1px solid #fbbf24; border-radius: 10px;
+    padding: 12px; margin-bottom: 16px; font-size: 0.85rem; color: #92400e;
+}
+.modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+.modal-actions .btn { width: auto; flex: 1; }
+
+/* Microcopy alert */
+.microcopy-alert {
+    background: #fef3c7; border: 1px solid #fbbf24; border-radius: 12px;
+    padding: 14px 18px; margin-bottom: 20px; font-size: 0.9rem; color: #92400e;
+    display: flex; align-items: flex-start; gap: 10px;
+}
+.microcopy-alert i { margin-top: 2px; flex-shrink: 0; }
+
+/* Guide warning box */
+.guide-warning {
+    background: #fef3c7; border: 1px solid #fbbf24; border-radius: 10px;
+    padding: 14px; margin-top: 12px; font-size: 0.9rem; color: #92400e;
+}
+
+/* Arsip upload */
+.arsip-upload-box {
+    border: 2px dashed var(--border); border-radius: 16px;
+    padding: 32px; text-align: center; transition: all 0.3s;
+    background: var(--bg);
+}
+.arsip-upload-box:hover { border-color: var(--primary-light); background: #eff6ff; }
+.arsip-upload-box i { font-size: 2.5rem; color: var(--primary-light); margin-bottom: 12px; }
+.arsip-upload-box p { color: var(--text-light); font-size: 0.9rem; }
+
+.arsip-detail { background: var(--bg); border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; }
+.arsip-detail p { margin: 4px 0; font-size: 0.9rem; }
+.arsip-detail .label { color: var(--text-light); font-size: 0.8rem; }
+
+/* Disclaimer */
+.disclaimer-box {
+    background: #fee2e2; border: 1px solid #fca5a5; border-radius: 12px;
+    padding: 16px; margin-bottom: 20px; font-size: 0.9rem; color: #991b1b;
+    display: flex; align-items: flex-start; gap: 10px;
+}
+.disclaimer-box i { margin-top: 2px; flex-shrink: 0; }
+.disclaimer-box strong { display: block; margin-bottom: 4px; }
+
+/* Print styles */
+@media print {
+    nav, .no-print { display: none !important; }
+    .section { display: none !important; }
+    .section.active { display: block !important; }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; text-align: center; }
+    header img { width: 100px; height: 100px; }
+
+    .header-user { margin-left: 0; margin-top: 12px; }
+    .header-user-info { text-align: center; }
+    nav { justify-content: center; }
+    nav button { padding: 8px 12px; font-size: 0.8rem; }
+    .report-grid { grid-template-columns: 1fr; }
+    .auth-container { padding: 24px; }
+    .summary-value { font-size: 1.2rem; }
+    .modal-actions { flex-direction: column; }
+}
+
+.pdf-section { display: none; }
+.pdf-section.show { display: block; }
+
+.user-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.15); padding: 8px 16px;
+    border-radius: 12px; font-size: 0.85rem;
+}
+.user-badge i { font-size: 1.1rem; }
+
+/* Pay date dropdown inline */
+.pay-date-form {
+    display: none;
+    margin-top: 8px;
+    padding: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.pay-date-form.show { display: flex; }
+.pay-date-form label { font-size: 0.8rem; font-weight: 600; color: var(--success); }
+.pay-date-form input[type="date"] {
+    padding: 6px 10px;
+    border: 2px solid #bbf7d0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-family: inherit;
+}
+.pay-date-form button {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    width: auto;
+}
+
+/* Year dropdown styling */
+.year-select { min-width: 120px; }
+
+/* ===== Perapihan & perataan kotak input pada form multi-kolom (form-grid) =====
+   Menyamakan tinggi & meratakan kotak input meski label ada yang 1 atau 2 baris.
+   Hanya berlaku untuk form di dalam .form-grid (form auth tidak terpengaruh). */
+.form-grid { align-items: stretch; }
+.form-grid .form-group { display: flex; flex-direction: column; }
+.form-grid .form-group > label { min-height: 3em; }
+.form-grid .form-group > input,
+.form-grid .form-group > select,
+.form-grid .form-group > textarea { margin-top: auto; }
+</style>
+</head>
+<body>
+
+<!-- ===================== AUTH SCREEN ===================== -->
+<div id="authScreen">
+    <div class="auth-container">
+        <div class="auth-header">
+            <img class="logo-icon" src="data:image/jpeg;base64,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zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzznzzzzzzzzzzzzzzzzzzzzzzzzzzzrf95nzzzzzzzzzzzzzn3333333333n/wAg/wCda1vPPPPPPPPPPPN/vvvvvvvvvvjfKmdW93PPPPPPPPPPPPF/ffffffffffrFLXPN/wB3zzzzzzzzzzzzzzzzzzzzzzzj6j3zx/xbzzzzzzzzzzzzzzzzz9TzzxrnT5zzz773zzzzzzzzzzzzzzzz777zzzzdr6x/z773zzzzzzzzzzzzzzzz777zzzym3f7/AE++98888888888888888+++8888sUr0+X++98888888888888888+++8888+V8/+s++98888888888888888+++8888+V8/U+++98888888888888888+++8888+V88a+++98888888888888888+++8888+V888e++988888888888888881+388886c888vTk8888888888888888888888888888888888888888888888rGVx+yoFd8x0x//wDs9+fPPPPPPPPPPPPKf7y8RKcLBbIR7f8Ad2uDzzzzzzzzzzzzy3xgz6222sIk1+/9t683zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/xAAkEAABAwMFAQEBAQEAAAAAAAAEAgMFAAEgEBQVMFATQBGQcP/aAAgBAQABAgL/ADjce5L2nH3JP7rj6Hc9UgxJf2+31+n2+yiRzPUIdeRW93rLz7293v8AWUfoddVL8vy/L8vy/L8vy/L8vy/L8vy/L8vy/L8vy/L2lxydVJorUNw3UWr00v8APLL/ADiPWvga1oLcp3QJqmWvzyv6YwrUuhn/AJfKyLo+XyIfF/TK2/QhQz+jkfekoRG8XxfF8Xxbcf8AoLFVH7HY7HY7HY7HY7HY7HY7HY7HY7HY7FYmAJOuysnXc7lK/OvYsfCMJyOK0bdYd84wa9tW3GXemM8Egm8ty1pYcjMUjSUGwjyumM8GTVrGLzGItelJJYwjieiM8GRwjuhVRZWhw2DLrTmcZ4MjhHdCqSoUjSTFwjSs4zwZHCO6FaBE6ONvM4AE5RngyOEd0K1jCtJAXAd5C8YzwZHCO6FaoUO/pIjYRhWMZ4MjhHdCsI5/R5p1vAInCM8GRwjuhWAuEkNgKRhGeDI4R3QrAXE8bojPBkcI7oVgLiQytGcZ4MjhHdCsBcpMXOM8GRwjuhWAuZo2UZ4MjhHdCsBcyh1WxjPBkcI7oVgL0SguMZ4MjhHdCsBei9ix8I23gSbesW3mQ3qA30GDaix6beA6zeH4e0O01mQLw/D8OwP0mx9o8aO/40Y5ut1uul0kR4l8N3zn2XxLVx5RH3cKDdIUKSsoTR+h3DKBtd8Z1wlp1RFy2XzHWyrkMmKIEJIeuQssV4p5Bf3Ff/UbSdC7isPtgUSzTDWj+ilR9GttvWsbTLZQ7FH0y2UwhJIzNz7jMlMh0ZQ7JDQN/wBRtJ0LsE6U4BTzl7iPaP001UfRjdBIkLDLNdYo+gakKGo+m6OsG4Y4HRlR9H0D+s2k6GsU42BRbww6kiPU/QFFNR+l6DQS1e122KPoGpChqPpui2aU2HRlR9H0D+/+dZKkN2tX86f5/uJ//9oADAMBAAIAAwAAABDzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzjzzzzzzzzzzzzzzzzzzzzzzzzzzz3b5lzfzzzzzzzzzzzzfHHHHHHHHHHXXwsgMNR3zzzzzzzzzzzyoAAAAAAAAAABLykAOlIfzzzzzzzzzzzwE0000000008ALP8AEc//AP8AzzzzzzzzzzzzzzzzzzzzzzyAAH/zwAPXzzzzzzzzzzzzzzzyBLXzzxD8EDLzwAD/AM888888888888888CAU888v9/ATc8AA/wDPPPPPPPPPPPPPPPAgFPPPK0PwgEdgAP8AzzzzzzzzzzzzzzzwIBTzzytL2osBQAD/AM888888888888888CAU888rA+8pARAA/wDPPPPPPPPPPPPPPPAgFPPPKwPvPawAAP8AzzzzzzzzzzzzzzzwIBTzzysD7zygAAD/AM888888888888888CAU888rA+888JAA98888888888888888CCe888OC/8APPPgRvPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPGMdc8vPvlu/8AnfjT7zjHzzzzzzzzzzzzytQlMD72fxjZwHx+3Tl7zzzzzzzzzzzzyx9l8/8A8N84b9Ms848s+88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888/8QAOhEAAQIDAwcKBgICAwAAAAAAAQIDAAQRBRIxEBMhM0FScRQVIEBRgZGhweEiMDRhsdEyQkPwUHCA/9oACAECAQE/AP8ArdTyEGij1x55LQqqBOoOCTBnBTQk+HvCnVLPxFVPsKesOJaxTUd3vEu8HU1Gz5rEo8+KtjRHNczu+YjmuZ3fMRzXM7vmI5rmd3zEc1zO75iOa5nd8xHNczu+YjmuZ3fMRzXM7vmI5rmd3zEc1zO75iFoUhRSoUOScSSUg4EiHHVBV1JoBDClLXRSj4w+paF0CjDbqiq6o1BiSom8kdvzZEAS6KdnzLWlb6c8nEY8Mk8bqUn7wpsLN9JGntMNIKFVqD3iHUqcVWo8RCWwg31EaOwiJKiryvv82z5xoshCjQjtjlDO+PERyhnfHiI5QzvjxEcoZ3x4iOUM748RHKGd8eIjlDO+PERyhnfHiI5QzvjxEB9omgUPEZCARQxPSpl3aDA4QttKxRQrCZNVfipThAlWt2EybasEVgySAKlEIbSgUSKdYkJrlDWn+Qx/eSblhMNFG3ZCklJKTiMrTSWkBCcBBAUKHCJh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" alt="Tax Nyaman Logo" style="width:100px;height:100px;object-fit:contain;margin-bottom:12px;border-radius:16px;">
+            <h1>Tax Nyaman</h1>
+            <p>Aplikasi Pajak UMKM — Kelola Pajak dengan Nyaman & Tepat</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="active" onclick="switchAuthTab('login')" id="tabLogin">Sign In</button>
+            <button onclick="switchAuthTab('register')" id="tabRegister">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form active" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" required placeholder="email@domain.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="loginPassword" required placeholder="Minimal 6 karakter" style="padding-right:44px;">
+                    <button type="button" onclick="togglePasswordVisibility('loginPassword', 'loginEyeIcon')" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;padding:8px;cursor:pointer;color:var(--text-light);">
+                        <i class="fas fa-eye" id="loginEyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="error-msg" id="loginError"></p>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="regName" required placeholder="Nama sesuai KTP">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="regEmail" required placeholder="email@domain.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Minimal 6 karakter" style="padding-right:44px;">
+                    <button type="button" onclick="togglePasswordVisibility('regPassword', 'regEyeIcon')" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;padding:8px;cursor:pointer;color:var(--text-light);">
+                        <i class="fas fa-eye" id="regEyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Konfirmasi Password</label>
+                <div style="position:relative;">
+                    <input type="password" id="regConfirm" required placeholder="Ulangi password" style="padding-right:44px;">
+                    <button type="button" onclick="togglePasswordVisibility('regConfirm', 'regConfirmEyeIcon')" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;padding:8px;cursor:pointer;color:var(--text-light);">
+                        <i class="fas fa-eye" id="regConfirmEyeIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="error-msg" id="regError"></p>
+            <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Sign Up</button>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="mainApp">
+    <!-- Disclaimer Banner -->
+    <div class="disclaimer-box" style="border-radius:0;">
+        <i class="fas fa-exclamation-triangle"></i>
+        <div>
+            <strong>Catatan Penting:</strong>
+            Tax Nyaman bukan sistem pembayaran pajak. Pembayaran pajak tetap dilakukan melalui sistem resmi DJP/Coretax.
+            Tax Nyaman hanya berfungsi sebagai alat bantu hitung pajak, monitoring status pajak, pengingat pembayaran, dan arsip administrasi UMKM.
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <div style="display:flex;align-items:center;gap:16px;">
+                <img src="data:image/jpeg;base64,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zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzznzzzzzzzzzzzzzzzzzzzzzzzzzzzrf95nzzzzzzzzzzzzzn3333333333n/wAg/wCda1vPPPPPPPPPPPN/vvvvvvvvvvjfKmdW93PPPPPPPPPPPPF/ffffffffffrFLXPN/wB3zzzzzzzzzzzzzzzzzzzzzzzj6j3zx/xbzzzzzzzzzzzzzzzzz9TzzxrnT5zzz773zzzzzzzzzzzzzzzz777zzzzdr6x/z773zzzzzzzzzzzzzzzz777zzzym3f7/AE++98888888888888888+++8888sUr0+X++98888888888888888+++8888+V8/+s++98888888888888888+++8888+V8/U+++98888888888888888+++8888+V88a+++98888888888888888+++8888+V888e++988888888888888881+388886c888vTk8888888888888888888888888888888888888888888888rGVx+yoFd8x0x//wDs9+fPPPPPPPPPPPPKf7y8RKcLBbIR7f8Ad2uDzzzzzzzzzzzzy3xgz6222sIk1+/9t683zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz/xAAkEAABAwMFAQEBAQEAAAAAAAAEAgMFAAEgEBQVMFATQBGQcP/aAAgBAQABAgL/ADjce5L2nH3JP7rj6Hc9UgxJf2+31+n2+yiRzPUIdeRW93rLz7293v8AWUfoddVL8vy/L8vy/L8vy/L8vy/L8vy/L8vy/L8vy/L2lxydVJorUNw3UWr00v8APLL/ADiPWvga1oLcp3QJqmWvzyv6YwrUuhn/AJfKyLo+XyIfF/TK2/QhQz+jkfekoRG8XxfF8Xxbcf8AoLFVH7HY7HY7HY7HY7HY7HY7HY7HY7HY7FYmAJOuysnXc7lK/OvYsfCMJyOK0bdYd84wa9tW3GXemM8Egm8ty1pYcjMUjSUGwjyumM8GTVrGLzGItelJJYwjieiM8GRwjuhVRZWhw2DLrTmcZ4MjhHdCqSoUjSTFwjSs4zwZHCO6FaBE6ONvM4AE5RngyOEd0K1jCtJAXAd5C8YzwZHCO6FaoUO/pIjYRhWMZ4MjhHdCsI5/R5p1vAInCM8GRwjuhWAuEkNgKRhGeDI4R3QrAXE8bojPBkcI7oVgLiQytGcZ4MjhHdCsBcpMXOM8GRwjuhWAuZo2UZ4MjhHdCsBcyh1WxjPBkcI7oVgL0SguMZ4MjhHdCsBei9ix8I23gSbesW3mQ3qA30GDaix6beA6zeH4e0O01mQLw/D8OwP0mx9o8aO/40Y5ut1uul0kR4l8N3zn2XxLVx5RH3cKDdIUKSsoTR+h3DKBtd8Z1wlp1RFy2XzHWyrkMmKIEJIeuQssV4p5Bf3Ff/UbSdC7isPtgUSzTDWj+ilR9GttvWsbTLZQ7FH0y2UwhJIzNz7jMlMh0ZQ7JDQN/wBRtJ0LsE6U4BTzl7iPaP001UfRjdBIkLDLNdYo+gakKGo+m6OsG4Y4HRlR9H0D+s2k6GsU42BRbww6kiPU/QFFNR+l6DQS1e122KPoGpChqPpui2aU2HRlR9H0D+/+dZKkN2tX86f5/uJ//9oADAMBAAIAAwAAABDzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzjzzzzzzzzzzzzzzzzzzzzzzzzzzz3b5lzfzzzzzzzzzzzzfHHHHHHHHHHXXwsgMNR3zzzzzzzzzzzyoAAAAAAAAAABLykAOlIfzzzzzzzzzzzwE0000000008ALP8AEc//AP8AzzzzzzzzzzzzzzzzzzzzzzyAAH/zwAPXzzzzzzzzzzzzzzzyBLXzzxD8EDLzwAD/AM888888888888888CAU888v9/ATc8AA/wDPPPPPPPPPPPPPPPAgFPPPK0PwgEdgAP8AzzzzzzzzzzzzzzzwIBTzzytL2osBQAD/AM888888888888888CAU888rA+8pARAA/wDPPPPPPPPPPPPPPPAgFPPPKwPvPawAAP8AzzzzzzzzzzzzzzzwIBTzzysD7zygAAD/AM888888888888888CAU888rA+888JAA98888888888888888CCe888OC/8APPPgRvPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPGMdc8vPvlu/8AnfjT7zjHzzzzzzzzzzzzytQlMD72fxjZwHx+3Tl7zzzzzzzzzzzzyx9l8/8A8N84b9Ms848s+88888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888888/8QAOhEAAQIDAwcKBgICAwAAAAAAAQIDAAQRBRIxEBMhM0FScRQVIEBRgZGhweEiMDRhsdEyQkPwUHCA/9oACAECAQE/AP8ArdTyEGij1x55LQqqBOoOCTBnBTQk+HvCnVLPxFVPsKesOJaxTUd3vEu8HU1Gz5rEo8+KtjRHNczu+YjmuZ3fMRzXM7vmI5rmd3zEc1zO75iOa5nd8xHNczu+YjmuZ3fMRzXM7vmI5rmd3zEc1zO75iFoUhRSoUOScSSUg4EiHHVBV1JoBDClLXRSj4w+paF0CjDbqiq6o1BiSom8kdvzZEAS6KdnzLWlb6c8nEY8Mk8bqUn7wpsLN9JGntMNIKFVqD3iHUqcVWo8RCWwg31EaOwiJKiryvv82z5xoshCjQjtjlDO+PERyhnfHiI5QzvjxEcoZ3x4iOUM748RHKGd8eIjlDO+PERyhnfHiI5QzvjxEB9omgUPEZCARQxPSpl3aDA4QttKxRQrCZNVfipThAlWt2EybasEVgySAKlEIbSgUSKdYkJrlDWn+Qx/eSblhMNFG3ZCklJKTiMrTSWkBCcBBAUKHCJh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" alt="Tax Nyaman Logo">
+                <div>
+                    <h1>Tax Nyaman</h1>
+                    <p>Aplikasi Pajak UMKM — Kelola Pajak dengan Nyaman & Tepat</p>
+                    <div class="rules-bar">
+                        <span class="rule-tag">WP Orang Pribadi UMKM: omzet ≤ Rp500 juta/tahun tidak kena PPh Final</span>
+                        <span class="rule-tag">Omzet > Rp500 juta: PPh Final 0,5% untuk bagian di atas Rp500 juta</span>
+                        <span class="rule-tag">PP 23/2018 jo PP 55/2022</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-user no-print">
+                <div class="user-badge">
+                    <i class="fas fa-user-circle"></i>
+                    <div class="header-user-info">
+                        <div class="name" id="headerUserName">-</div>
+                        <div class="email" id="headerUserEmail">-</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Keluar</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="no-print">
+            <button class="active" onclick="showSection('identitas', this)"><i class="fas fa-id-card"></i> Identitas</button>
+            <button onclick="showSection('database', this)"><i class="fas fa-database"></i> Database</button>
+            <button onclick="showSection('omzetharian', this)"><i class="fas fa-coins"></i> Omzet Harian</button>
+            <button onclick="showSection('biayaops', this)"><i class="fas fa-receipt"></i> Biaya Operasional</button>
+            <button onclick="showSection('dashboard', this)"><i class="fas fa-chart-line"></i> Dashboard</button>
+            <button onclick="showSection('keuangan', this)"><i class="fas fa-wallet"></i> Keuangan</button>
+            <button onclick="showSection('simulasi', this)"><i class="fas fa-calculator"></i> Simulasi What-If</button>
+            <button onclick="showSection('panduan', this)"><i class="fas fa-book"></i> Panduan Pajak</button>
+            <button onclick="showSection('report', this)"><i class="fas fa-file-alt"></i> Report</button>
+            <button onclick="showSection('arsip', this)"><i class="fas fa-archive"></i> Arsip Bukti Bayar</button>
+        </nav>
+
+        <!-- Microcopy Alert -->
+        <div class="microcopy-alert" id="microcopyAlert" style="display:none;">
+            <i class="fas fa-info-circle"></i>
+            <span><strong>Catatan:</strong> Tax Nyaman dirancang untuk UMKM pemula yang masih menggunakan skema PPh Final UMKM 0,5%. Jika usaha Anda sudah melewati batas masa penggunaan fasilitas PPh Final, hasil perhitungan aplikasi ini tidak lagi sesuai untuk kondisi pajak Anda.</span>
+        </div>
+
+        <!-- ===== IDENTITAS SECTION ===== -->
+        <div id="identitas" class="section active">
+            <div id="identityWelcome" class="card" style="display:none;">
+                <div style="text-align:center;padding:40px;">
+                    <i class="fas fa-hand-holding-heart" style="font-size:3rem;color:var(--primary);margin-bottom:16px;"></i>
+                    <h2 style="color:var(--primary);margin-bottom:8px;">Selamat Datang di Tax Nyaman</h2>
+                    <p style="color:var(--text-light);margin-bottom:24px;">Tax Nyaman membantu pelaku UMKM pemula menghitung, mencatat, dan mengarsipkan pembayaran PPh Final UMKM secara sederhana.</p>
+                    <p style="color:var(--danger);font-size:0.95rem;"><i class="fas fa-arrow-circle-down"></i> Silakan lengkapi identitas wajib pajak dan usaha terlebih dahulu untuk menggunakan fitur Tax Nyaman.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-id-card"></i> Data Diri & Identitas Bisnis</div>
+
+                <div id="profilePreview" class="profile-preview" style="display:none;">
+                    <h4><i class="fas fa-check-circle"></i> Data Tersimpan</h4>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">
+                        <div><span class="label">Nama Lengkap (WP)</span><p id="pvNamaWP">-</p></div>
+                        <div><span class="label">NIK</span><p id="pvNIK">-</p></div>
+                        <div><span class="label">NPWP</span><p id="pvNPWP">-</p></div>
+                        <div><span class="label">Alamat WP</span><p id="pvAlamatWP">-</p></div>
+                        <div><span class="label">No. Telepon</span><p id="pvTelepon">-</p></div>
+                        <div><span class="label">Email</span><p id="pvEmail">-</p></div>
+                        <div><span class="label">Nama Usaha</span><p id="pvNamaUsaha">-</p></div>
+                        <div><span class="label">Jenis Usaha</span><p id="pvJenisUsaha">-</p></div>
+                        <div><span class="label">Alamat Usaha</span><p id="pvAlamatUsaha">-</p></div>
+                        <div><span class="label">Platform Usaha</span><p id="pvPlatformUsaha">-</p></div>
+                        <div><span class="label">Tahun Terdaftar / Mulai Menggunakan PPh Final UMKM</span><p id="pvTahunMulaiUsaha">-</p></div>
+                    </div>
+                </div>
+
+                <form id="identityForm" onsubmit="saveIdentity(event)">
+                    <div class="section-divider">
+                        <h3><i class="fas fa-user"></i> Data Diri Wajib Pajak</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Lengkap (Wajib Pajak) *</label>
+                                <input type="text" id="iNamaWP" required placeholder="Nama sesuai KTP">
+                            </div>
+                            <div class="form-group">
+                                <label>NIK *</label>
+                                <input type="text" id="iNIK" required maxlength="16" placeholder="16 digit NIK" pattern="\d{16}">
+                            </div>
+                            <div class="form-group">
+                                <label>NPWP (Opsional)</label>
+                                <input type="text" id="iNPWP" maxlength="20" placeholder="Contoh: 09.123.456.7-123.000">
+                            </div>
+                            <div class="form-group" style="grid-column:1/-1;">
+                                <label>Alamat Lengkap *</label>
+                                <textarea id="iAlamatWP" required placeholder="Alamat domisili sesuai KTP"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>No. Telepon / WhatsApp *</label>
+                                <input type="tel" id="iTelepon" required placeholder="Contoh: 0812-3456-7890">
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="iEmail" required placeholder="email@domain.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <h3><i class="fas fa-store"></i> Identitas Usaha / Bisnis</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Nama Usaha *</label>
+                                <input type="text" id="iNamaUsaha" required placeholder="Nama brand / usaha">
+                            </div>
+                            <div class="form-group">
+                                <label>Jenis Usaha *</label>
+                                <select id="iJenisUsaha" required>
+                                    <option value="">Pilih Jenis Usaha</option>
+                                    <option value="F&B / Kuliner">F&B / Kuliner</option>
+                                    <option value="Retail / Perdagangan">Retail / Perdagangan</option>
+                                    <option value="Jasa Profesional">Jasa Profesional</option>
+                                    <option value="Jasa Konsultan">Jasa Konsultan</option>
+                                    <option value="Teknologi / Digital">Teknologi / Digital</option>
+                                    <option value="Manufaktur / Produksi">Manufaktur / Produksi</option>
+                                    <option value="Konstruksi / Properti">Konstruksi / Properti</option>
+                                    <option value="Transportasi / Logistik">Transportasi / Logistik</option>
+                                    <option value="Pendidikan / Pelatihan">Pendidikan / Pelatihan</option>
+                                    <option value="Kesehatan / Kecantikan">Kesehatan / Kecantikan</option>
+                                    <option value="Pertanian / Perkebunan">Pertanian / Perkebunan</option>
+                                    <option value="Perikanan / Peternakan">Perikanan / Peternakan</option>
+                                    <option value="Kerajinan / Kreatif">Kerajinan / Kreatif</option>
+                                    <option value="Event / Entertainment">Event / Entertainment</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="grid-column:1/-1;">
+                                <label>Alamat Usaha *</label>
+                                <textarea id="iAlamatUsaha" required placeholder="Alamat tempat usaha beroperasi"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Platform Usaha *</label>
+                                <select id="iPlatformUsaha" required>
+                                    <option value="">Pilih Platform</option>
+                                    <option value="Online">Online</option>
+                                    <option value="Offline">Offline</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tahun Terdaftar / Mulai Menggunakan PPh Final UMKM *</label>
+                                <input type="number" id="iTahunMulaiUsaha" required placeholder="Contoh: 2020" min="1900" max="2100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;" class="no-print">
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Simpan Identitas</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleIdentity()"><i class="fas fa-user-check"></i> Isi Data Contoh</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="clearIdentity()"><i class="fas fa-trash"></i> Reset Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- ===== DATABASE SECTION ===== -->
+        <div id="database" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-edit"></i> Input Data Bulanan</div>
+                <form id="dataForm" onsubmit="saveData(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Bulan</label>
+                            <select id="bulan" required>
+                                <option value="">Pilih Bulan</option>
+                                <option value="Januari">Januari</option>
+                                <option value="Februari">Februari</option>
+                                <option value="Maret">Maret</option>
+                                <option value="April">April</option>
+                                <option value="Mei">Mei</option>
+                                <option value="Juni">Juni</option>
+                                <option value="Juli">Juli</option>
+                                <option value="Agustus">Agustus</option>
+                                <option value="September">September</option>
+                                <option value="Oktober">Oktober</option>
+                                <option value="November">November</option>
+                                <option value="Desember">Desember</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tahun Pajak</label>
+                            <input type="number" id="tahunPajak" required class="year-select" placeholder="Contoh: 2026" min="2000" max="2100" value="2026">
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Usaha</label>
+                            <input type="text" id="dbNamaUsaha" readonly style="background:#f8fafc;">
+                        </div>
+                        <div class="form-group">
+                            <label>Jenis Usaha</label>
+                            <input type="text" id="dbJenisUsaha" readonly style="background:#f8fafc;">
+                        </div>
+                        <div class="form-group">
+                            <label>Omzet Bulanan (Rp) * <span style="font-weight:normal;color:var(--text-light);">(terakumulasi otomatis dari menu Omzet Harian bila ada datanya)</span></label>
+                            <input type="number" id="omzet" min="0" required placeholder="Contoh: 42000000">
+                        </div>
+                        <div class="form-group">
+                            <label>Biaya Operasional (Rp) <span style="font-weight:normal;color:var(--text-light);">(otomatis dari menu Biaya Operasional)</span></label>
+                            <input type="number" id="biaya" min="0" readonly style="background:#f8fafc;" placeholder="Terisi otomatis dari menu Biaya Operasional">
+                        </div>
+                        <div class="form-group">
+                            <label>Tanggal Bayar <span style="font-weight:normal;color:var(--text-light);">(opsional, isi jika sudah bayar)</span></label>
+                            <input type="date" id="tanggalBayar">
+                        </div>
+                        <div class="form-group">
+                            <label>Nomor NTPN/BPN <span style="font-weight:normal;color:var(--text-light);">(opsional, isi jika sudah bayar)</span></label>
+                            <input type="text" id="ntpnBpn" placeholder="Contoh: NTPN-2026-01-0001">
+                        </div>
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label>Catatan / Memo <span style="font-weight:normal;color:var(--text-light);">(diisi otomatis oleh aplikasi)</span></label>
+                            <input type="text" id="catatan" readonly style="background:#f8fafc;" placeholder="Akan terisi otomatis setelah simpan">
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+                        <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Simpan Data</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleData()"><i class="fas fa-database"></i> Load Data Contoh</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="clearAllData()"><i class="fas fa-trash-alt"></i> Hapus Semua</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-table"></i> Database Input Pajak UMKM</div>
+                <div style="overflow-x:auto;">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Bulan</th>
+                                <th>Tahun</th>
+                                <th>Nama Usaha</th>
+                                <th>Jenis Usaha</th>
+                                <th>Omzet (Rp)</th>
+                                <th>Biaya Ops (Rp)</th>
+                                <th>Omzet Kumulatif</th>
+                                <th>Omzet Kena Pajak</th>
+                                <th>PPh Final</th>
+                                <th>Tanggal Bayar</th>
+                                <th>Nomor NTPN/BPN</th>
+                                <th>Status</th>
+                                <th>Catatan</th>
+                                <th class="no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="dbEmpty" class="empty-state" style="display:none;">
+                    <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+                    <p>Belum ada data. Silakan tambahkan data bulanan atau load data contoh.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== DASHBOARD SECTION ===== -->
+        <div id="dashboard" class="section">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Total Omzet Tahunan</div>
+                    <div class="summary-value" id="dTotalOmzet">Rp 0</div>
+                </div>
+                <div class="summary-card warning">
+                    <div class="summary-label">Omzet Kena Pajak</div>
+                    <div class="summary-value" id="dOmzetKena">Rp 0</div>
+                </div>
+                <div class="summary-card danger">
+                    <div class="summary-label">PPh Final Terutang</div>
+                    <div class="summary-value" id="dPPhFinal">Rp 0</div>
+                </div>
+                <div class="summary-card success">
+                    <div class="summary-label">Sisa Ambang (Rp 500 Juta)</div>
+                    <div class="summary-value" id="dSisaAmbang">Rp 500.000.000</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Jumlah Bulan Belum Bayar</div>
+                    <div class="summary-value" id="dBelumBayar">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Status Kewajiban</div>
+                    <div class="summary-value" id="dStatusWP" style="font-size:1.1rem;">Wajib Pajak UMKM</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-area"></i> Grafik Omzet & PPh Final Bulanan</div>
+                <div class="chart-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-list-alt"></i> Detail Per Bulan</div>
+                <div style="overflow-x:auto;">
+                    <table id="dashTable">
+                        <thead>
+                            <tr>
+                                <th>Bulan</th>
+                                <th>Omzet (Rp)</th>
+                                <th>PPh Final (Rp)</th>
+                                <th>Status Pajak</th>
+                                <th>Kumulatif Omzet</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== PANDUAN SECTION ===== -->
+        <div id="panduan" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-book-open"></i> Panduan Pajak UMKM</div>
+                <p style="color:var(--text-light);margin-bottom:20px;">Panduan penggunaan aplikasi Tax Nyaman untuk perhitungan dan pencatatan pajak UMKM pemula</p>
+
+                <div class="microcopy-alert" style="display:flex;">
+                    <i class="fas fa-info-circle"></i>
+                    <span><strong>Catatan Penting:</strong> Tax Nyaman dirancang untuk UMKM pemula yang masih menggunakan skema PPh Final UMKM 0,5%. Jika usaha Anda sudah melewati batas masa penggunaan fasilitas PPh Final, hasil perhitungan aplikasi ini tidak lagi sesuai untuk kondisi pajak Anda.</span>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">1</span>Target Pengguna Aplikasi</h3>
+                    <ul>
+                        <li>Aplikasi ini ditujukan untuk pelaku UMKM pemula, khususnya Wajib Pajak Orang Pribadi yang baru memulai usaha.</li>
+                        <li>Aplikasi ini membantu menghitung estimasi PPh Final UMKM 0,5% bagi pengguna yang masih memenuhi syarat menggunakan skema PPh Final.</li>
+                        <li>Aplikasi ini cocok untuk pengguna dengan omzet tahunan sampai dengan Rp4,8 miliar dan masih berada dalam masa fasilitas PPh Final UMKM.</li>
+                        <li>Aplikasi ini <strong>tidak ditujukan</strong> untuk pelaku usaha yang sudah melewati masa penggunaan PPh Final 0,5%, atau yang membutuhkan perhitungan PPh normal secara lengkap.</li>
+                    </ul>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">2</span>Batas Masa Penggunaan PPh Final UMKM 0,5%</h3>
+                    <p>PPh Final UMKM 0,5% <strong>tidak berlaku selamanya</strong>. Berdasarkan ketentuan perpajakan, Wajib Pajak Orang Pribadi UMKM dapat menggunakan fasilitas PPh Final UMKM 0,5% <strong>paling lama 7 tahun pajak</strong> sejak tahun terdaftar / mulai menggunakan PPh Final UMKM.</p>
+                    <div class="guide-warning">
+                        <strong>Contoh kasus:</strong> Jika pelaku usaha tetap menjadi UMKM tetapi sudah memasuki tahun ke-8 sebagai Wajib Pajak Orang Pribadi, maka status usahanya tetap dapat disebut UMKM, tetapi ia tidak lagi menggunakan skema PPh Final 0,5%. Setelah masa fasilitas berakhir, perhitungan pajaknya harus mengikuti ketentuan PPh umum, misalnya menggunakan tarif Pasal 17 dan/atau Norma Penghitungan Penghasilan Neto sesuai ketentuan yang berlaku.
+                    </div>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">3</span>Ketentuan Perpajakan UMKM (PP 23/2018 jo PP 55/2022)</h3>
+                    <ul>
+                        <li><strong>Ambang Batas:</strong> Rp 500.000.000 per tahun bebas PPh Final</li>
+                        <li><strong>Tarif PPh Final:</strong> 0,5% untuk bagian omzet DI ATAS Rp 500 juta</li>
+                        <li><strong>Cara Hitung:</strong> PPh Final = 0,5% x Omzet Kena Pajak (omzet di atas ambang)</li>
+                        <li><strong>Jangka Waktu:</strong> Dihitung kumulatif setiap bulan dalam tahun pajak</li>
+                        <li><strong>SPT Tahunan:</strong> Wajib dilaporkan meskipun omzet di bawah ambang</li>
+                        <li><strong>Sumber Aturan:</strong> PP 23/2018 tentang PPh Final UMKM jo PP 55/2022</li>
+                    </ul>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">4</span>Contoh Perhitungan PPh Final UMKM</h3>
+                    <p><strong>Bulan Jan-Sep:</strong> Kumulatif omzet belum melewati Rp 500 juta &rarr; PPh Final = Rp 0</p>
+                    <p><strong>Bulan Oktober:</strong> Kumulatif melewati Rp 500 juta. Misal kumulatif Rp 501 juta &rarr; Omzet kena pajak = Rp 1 juta &rarr; PPh Final = 0,5% x Rp 1 juta = Rp 5.000</p>
+                    <p><strong>Bulan November:</strong> Omzet Rp 62 juta (karena ambang sudah terlewati) &rarr; PPh Final = 0,5% x Rp 62 juta = Rp 310.000</p>
+                    <p><strong>Bulan Desember:</strong> Omzet Rp 70 juta &rarr; PPh Final = 0,5% x Rp 70 juta = Rp 350.000</p>
+                    <p><strong>TOTAL PAJAK:</strong> Rp 5.000 + Rp 310.000 + Rp 350.000 = <strong>Rp 665.000</strong></p>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">5</span>Penjelasan Status Pajak di Aplikasi</h3>
+                    <ul>
+                        <li><span class="badge badge-gray">Bebas Pajak</span> &mdash; Omzet kumulatif masih di bawah Rp 500 juta</li>
+                        <li><span class="badge badge-orange">Pajak Terutang / Belum Bayar</span> &mdash; Pajak sudah dihitung tetapi belum dibayarkan</li>
+                        <li><span class="badge badge-green">Sudah Dibayar</span> &mdash; Pajak sudah dihitung dan sudah dibayarkan</li>
+                    </ul>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">6</span>SPT Tahunan & Tips Perencanaan Pajak</h3>
+                    <ul>
+                        <li><strong>SPT Tahunan:</strong> Wajib disampaikan paling lambat 31 Maret tahun berikutnya</li>
+                        <li><strong>Masa Lapor:</strong> 1 Januari &mdash; 31 Desember tahun pajak</li>
+                        <li><strong>Tips 1:</strong> Lakukan perencanaan cash flow dan pencatatan omzet secara berkala.</li>
+                        <li><strong>Tips 2:</strong> PPh Final 0,5% bersifat final &mdash; tidak ada pajak tambahan atas laba usaha</li>
+                        <li><strong>Tips 3:</strong> Simpan bukti pembayaran pajak untuk arsip dan pelaporan SPT Tahunan</li>
+                        <li><strong>Tips 4:</strong> Gunakan aplikasi ini untuk merencanakan cash flow dan menyisihkan dana pajak setiap bulan</li>
+                    </ul>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">7</span>Cara Menggunakan Aplikasi Tax Nyaman</h3>
+                    <ul>
+                        <li><strong>Langkah 1:</strong> Lengkapi Identitas Diri & Usaha Anda di menu Identitas</li>
+                        <li><strong>Langkah 2:</strong> Input omzet dan biaya operasional bulanan di menu Database</li>
+                        <li><strong>Langkah 3:</strong> Pantau perhitungan pajak real-time di menu Dashboard</li>
+                        <li><strong>Langkah 4:</strong> Download Report PDF untuk arsip dan pelaporan SPT</li>
+                        <li><strong>Langkah 5:</strong> Gunakan fitur "Bayar Pajak Online UMKM" untuk diarahkan ke kanal resmi DJP/Coretax</li>
+                        <li><strong>Langkah 6:</strong> Simpan konfirmasi pembayaran dan arsipkan bukti bayar di menu Arsip Bukti Bayar Pajak</li>
+                        <li><strong>Langkah 7:</strong> Gunakan Simulasi What-If untuk merencanakan proyeksi pajak</li>
+                    </ul>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">8</span>Catatan Batasan Aplikasi</h3>
+                    <p>Karena Tax Nyaman difokuskan untuk UMKM pemula, aplikasi ini <strong>hanya menghitung skema PPh Final UMKM 0,5%</strong>. Jika pengguna sudah melewati batas masa penggunaan fasilitas, aplikasi akan menampilkan peringatan: <em>"Anda kemungkinan sudah tidak termasuk pengguna skema PPh Final UMKM 0,5%. Silakan konsultasikan dengan DJP atau konsultan pajak untuk perhitungan PPh normal."</em></p>
+                </div>
+
+                <div class="guide-item">
+                    <h3><span class="guide-number">9</span>Tentang Pembayaran Pajak</h3>
+                    <p>Tax Nyaman <strong>tidak menerima pembayaran pajak secara langsung</strong>. Pembayaran tetap dilakukan melalui kanal resmi DJP/Coretax atau kanal pembayaran resmi lain yang terhubung dengan sistem penerimaan negara. Tax Nyaman membantu menghitung jumlah pajak, mengarahkan pengguna ke kanal pembayaran resmi, dan mencatat status pembayaran berdasarkan konfirmasi serta bukti bayar pengguna.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== SIMULASI WHAT-IF SECTION ===== -->
+        <div id="simulasi" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-calculator"></i> Simulasi What-If: Proyeksi Pajak & SPT Tahunan</div>
+                <div style="background:#fef3c7;border:1px solid #fbbf24;border-radius:12px;padding:16px;margin-bottom:20px;">
+                    <p style="color:#92400e;font-size:0.95rem;margin:0;"><i class="fas fa-info-circle"></i> <strong>Simulasi terpisah dari database nyata.</strong> Perubahan di sini tidak memengaruhi data dashboard, report, atau database Anda.</p>
+                </div>
+                <p style="color:var(--text-light);margin-bottom:16px;">Ubah angka omzet bulanan di kolom <strong>Omzet Simulasi</strong> untuk melihat estimasi pajak berdasarkan PP 23/2018 jo PP 55/2022</p>
+                <div style="overflow-x:auto;">
+                    <table class="simulation-table">
+                        <thead>
+                            <tr>
+                                <th>Bulan</th>
+                                <th>Omzet Simulasi (Rp)</th>
+                                <th>Omzet Kumulatif (Rp)</th>
+                                <th>Omzet Kena Pajak (Rp)</th>
+                                <th>PPh Final (Rp)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="simBody"></tbody>
+                    </table>
+                </div>
+                <div class="summary-grid" style="margin-top:20px;">
+                    <div class="summary-card">
+                        <div class="summary-label">Total Omzet Tahunan (Proyeksi)</div>
+                        <div class="summary-value" id="simTotalOmzet">Rp 0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Ambang Batas Pajak UMKM</div>
+                        <div class="summary-value">Rp 500.000.000</div>
+                    </div>
+                    <div class="summary-card warning">
+                        <div class="summary-label">Total PPh Final Terutang (12 Bulan)</div>
+                        <div class="summary-value" id="simTotalPPh">Rp 0</div>
+                    </div>
+                    <div class="summary-card">
+                        <div class="summary-label">Tarif PPh Final UMKM</div>
+                        <div class="summary-value" style="font-size:1.1rem;">0,5% per bulan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== REPORT SECTION ===== -->
+        <div id="report" class="section">
+            <div class="card no-print">
+                <div class="card-title"><i class="fas fa-file-alt"></i> Laporan Perhitungan PPh Final UMKM</div>
+                <p style="color:var(--text-light);margin-bottom:16px;">Report lengkap untuk administrasi internal. Klik "Download PDF" untuk menyimpan laporan ke handphone Anda.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" onclick="downloadReportPDF()"><i class="fas fa-download"></i> Download PDF Report</button>
+                </div>
+            </div>
+
+            <div id="reportPDF" class="bukti-potong-container">
+                <div class="bukti-header">
+                    <h2><i class="fas fa-file-alt"></i> LAPORAN PERHITUNGAN PPh FINAL UMKM</h2>
+                    <p>Report Administrasi Internal | Tax Nyaman</p>
+                </div>
+
+                <div class="bukti-section">
+                    <h4><i class="fas fa-user"></i> Identitas Wajib Pajak & Usaha</h4>
+                    <div class="bukti-row"><span>Nama Lengkap (WP)</span><strong id="rNamaWP">-</strong></div>
+                    <div class="bukti-row"><span>NIK</span><strong id="rNIK">-</strong></div>
+                    <div class="bukti-row"><span>NPWP</span><strong id="rNPWP">-</strong></div>
+                    <div class="bukti-row"><span>Alamat WP</span><strong id="rAlamatWP">-</strong></div>
+                    <div class="bukti-row"><span>No. Telepon</span><strong id="rTelepon">-</strong></div>
+                    <div class="bukti-row"><span>Email</span><strong id="rEmail">-</strong></div>
+                    <div class="bukti-row"><span>Nama Usaha</span><strong id="rNamaUsaha">-</strong></div>
+                    <div class="bukti-row"><span>Jenis Usaha</span><strong id="rJenisUsaha">-</strong></div>
+                    <div class="bukti-row"><span>Alamat Usaha</span><strong id="rAlamatUsaha">-</strong></div>
+                    <div class="bukti-row"><span>Platform Usaha</span><strong id="rPlatformUsaha">-</strong></div>
+                    <div class="bukti-row"><span>Tahun Terdaftar / Mulai Menggunakan PPh Final UMKM</span><strong id="rTahunMulaiUsaha">-</strong></div>
+                    <div class="bukti-row"><span>Tahun Pajak</span><strong id="rTahunPajak">2026</strong></div>
+                    <div class="bukti-row"><span>Skema Pajak</span><strong>PP 23/2018 jo PP 55/2022 (PPh Final 0,5%)</strong></div>
+                </div>
+
+                <div class="bukti-section">
+                    <h4><i class="fas fa-table"></i> Rincian Perhitungan Bulanan</h4>
+                    <div style="overflow-x:auto;">
+                        <table id="reportTable" style="font-size:0.85rem;">
+                            <thead>
+                                <tr>
+                                    <th>Bulan</th>
+                                    <th>Omzet (Rp)</th>
+                                    <th>Biaya Ops (Rp)</th>
+                                    <th>Omzet Kena Pajak (Rp)</th>
+                                    <th>PPh Final (Rp)</th>
+                                    <th>Status</th>
+                                    <th>Catatan</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="bukti-section">
+                    <h4><i class="fas fa-chart-pie"></i> Ringkasan Perhitungan</h4>
+                    <div class="bukti-row"><span>Total Omzet Tahunan</span><strong id="rTotalOmzet">Rp 0</strong></div>
+                    <div class="bukti-row"><span>Total Biaya Operasional</span><strong id="rTotalBiaya">Rp 0</strong></div>
+                    <div class="bukti-row"><span>Omzet Tidak Kena Pajak</span><strong>Rp 500.000.000</strong></div>
+                    <div class="bukti-row"><span>Omzet Kena Pajak</span><strong id="rOmzetKena">Rp 0</strong></div>
+                    <div class="bukti-row total"><span>Total PPh Final Terutang</span><strong id="rTotalPPh">Rp 0</strong></div>
+                    <div class="bukti-row"><span>Status Pembayaran</span><strong id="rStatusBayar">-</strong></div>
+                </div>
+
+                <div class="bukti-section" style="margin-top:40px;">
+                    <div style="display:flex;justify-content:flex-end;margin-top:30px;">
+                        <div style="text-align:center;min-width:250px;">
+                            <p>Tanggal: <span id="rTanggalCetak">_______________</span></p>
+                            <br><br><br><br>
+                            <div style="border-bottom:2px solid #333;width:220px;margin:0 auto 8px;"></div>
+                            <p id="rNamaWPTandaTangan" style="font-weight:700;font-size:1rem;margin-bottom:4px;">-</p>
+                            <p style="font-size:0.85rem;color:var(--text-light);">Pelaku Wajib Pajak</p>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align:center;margin-top:30px;font-size:0.8rem;color:var(--text-light);">
+                    Sumber: PP 23/2018 tentang PPh Final UMKM jo PP 55/2022 | Direktorat Jenderal Pajak (DJP) Indonesia<br>
+                    Dibuat dengan aplikasi Tax Nyaman
+                </p>
+            </div>
+        </div>
+
+        <!-- ===== ARSIP BUKTI BAYAR SECTION ===== -->
+        <div id="arsip" class="section">
+            <div class="card no-print">
+                <div class="card-title"><i class="fas fa-archive"></i> Arsip Bukti Bayar PPh Final UMKM</div>
+                <p style="color:var(--text-light);margin-bottom:16px;">Simpan arsip bukti pembayaran resmi dari DJP/Coretax sebagai catatan administrasi Anda.</p>
+
+                <div class="disclaimer-box">
+                    <i class="fas fa-info-circle"></i>
+                    <div>
+                        <strong>Penting:</strong> Tax Nyaman tidak menerbitkan BPN, NTPN, bukti potong, atau bukti pembayaran resmi negara. Bukti pembayaran resmi diperoleh setelah Anda melakukan pembayaran melalui kanal resmi DJP/Coretax. Fitur ini hanya menyimpan arsip upload dari pengguna dan bersifat opsional.
+                    </div>
+                </div>
+
+                <!-- Form Upload Arsip -->
+                <div class="card" style="background:var(--bg);margin-top:16px;">
+                    <div class="card-title" style="font-size:1rem;"><i class="fas fa-upload"></i> Upload Bukti Bayar</div>
+                    <form id="arsipForm" onsubmit="saveArsip(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Bulan</label>
+                                <select id="arsipBulan" required>
+                                    <option value="">Pilih Bulan</option>
+                                    <option value="Januari">Januari</option>
+                                    <option value="Februari">Februari</option>
+                                    <option value="Maret">Maret</option>
+                                    <option value="April">April</option>
+                                    <option value="Mei">Mei</option>
+                                    <option value="Juni">Juni</option>
+                                    <option value="Juli">Juli</option>
+                                    <option value="Agustus">Agustus</option>
+                                    <option value="September">September</option>
+                                    <option value="Oktober">Oktober</option>
+                                    <option value="November">November</option>
+                                    <option value="Desember">Desember</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Tahun</label>
+                                <input type="number" id="arsipTahun" required placeholder="Contoh: 2026" min="2000" max="2100" value="2026">
+                            </div>
+                            <div class="form-group" style="grid-column:1/-1;">
+                                <label>Upload Bukti Bayar</label>
+                                <div class="arsip-upload-box" id="uploadBox" onclick="document.getElementById('arsipFile').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p id="uploadText">Klik untuk upload file BPN / NTPN / Bukti Transaksi Pembayaran Pajak</p>
+                                    <p style="font-size:0.8rem;margin-top:8px;">Format: PDF, JPG, PNG (Max 5MB)</p>
+                                </div>
+                                <input type="file" id="arsipFile" accept=".pdf,.jpg,.jpeg,.png" style="display:none;" onchange="handleFileSelect(this)">
+                                <input type="hidden" id="arsipFileData">
+                                <input type="hidden" id="arsipFileName">
+                            </div>
+                        </div>
+                        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                            <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Simpan Arsip</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- List Arsip -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-folder-open"></i> Daftar Arsip Bukti Bayar</div>
+                <div id="arsipList">
+                    <div class="empty-state">
+                        <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+                        <p>Belum ada arsip bukti bayar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== OMZET HARIAN SECTION (FITUR BARU) ===== -->
+        <div id="omzetharian" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-coins"></i> Catat Omzet Harian</div>
+                <form id="omzetHarianForm" onsubmit="saveOmzetHarian(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tanggal *</label>
+                            <input type="date" id="ohTanggal" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Omzet Harian (Rp) *</label>
+                            <input type="number" id="ohOmzet" min="0" required placeholder="Contoh: 500000">
+                        </div>
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label>Keterangan <span style="font-weight:normal;color:var(--text-light);">(opsional)</span></label>
+                            <input type="text" id="ohKeterangan" placeholder="Contoh: Penjualan toko + online">
+                        </div>
+                    </div>
+                    <input type="hidden" id="ohEditId" value="">
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+                        <button type="submit" class="btn btn-primary btn-sm" id="ohSubmitBtn"><i class="fas fa-save"></i> Simpan Omzet</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="ohCancelBtn" style="display:none;" onclick="cancelEditOmzetHarian()"><i class="fas fa-times"></i> Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-table"></i> Daftar Omzet Harian</div>
+                <div style="overflow-x:auto;">
+                    <table id="omzetHarianTable">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Omzet (Rp)</th>
+                                <th>Keterangan</th>
+                                <th class="no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="ohEmpty" class="empty-state" style="display:none;">
+                    <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+                    <p>Belum ada catatan omzet harian. Silakan tambahkan di atas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== BIAYA OPERASIONAL SECTION (FITUR BARU) ===== -->
+        <div id="biayaops" class="section">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-receipt"></i> Catat Biaya Operasional</div>
+                <form id="biayaOpsForm" onsubmit="saveBiayaOps(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Tanggal *</label>
+                            <input type="date" id="boTanggal" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nama Biaya *</label>
+                            <input type="text" id="boNama" required placeholder="Contoh: Tagihan listrik Juli">
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori Biaya *</label>
+                            <select id="boKategori" required>
+                                <option value="">Pilih Kategori</option>
+                                <option value="Listrik">Listrik</option>
+                                <option value="Internet">Internet</option>
+                                <option value="Gaji Karyawan">Gaji Karyawan</option>
+                                <option value="Transportasi">Transportasi</option>
+                                <option value="Bahan Operasional">Bahan Operasional</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Nominal Biaya (Rp) *</label>
+                            <input type="number" id="boNominal" min="0" required placeholder="Contoh: 350000">
+                        </div>
+                        <div class="form-group" style="grid-column:1/-1;">
+                            <label>Keterangan <span style="font-weight:normal;color:var(--text-light);">(opsional)</span></label>
+                            <input type="text" id="boKeterangan" placeholder="Contoh: Pembayaran bulan berjalan">
+                        </div>
+                    </div>
+                    <input type="hidden" id="boEditId" value="">
+                    <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+                        <button type="submit" class="btn btn-primary btn-sm" id="boSubmitBtn"><i class="fas fa-save"></i> Simpan Biaya</button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="boCancelBtn" style="display:none;" onclick="cancelEditBiayaOps()"><i class="fas fa-times"></i> Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-table"></i> Daftar Biaya Operasional</div>
+                <div style="overflow-x:auto;">
+                    <table id="biayaOpsTable">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Nama Biaya</th>
+                                <th>Kategori</th>
+                                <th>Nominal (Rp)</th>
+                                <th>Keterangan</th>
+                                <th class="no-print">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="boEmpty" class="empty-state" style="display:none;">
+                    <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+                    <p>Belum ada catatan biaya operasional. Silakan tambahkan di atas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== KEUANGAN SECTION (FITUR BARU: RINGKASAN + GRAFIK + LAPORAN) ===== -->
+        <div id="keuangan" class="section">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Total Omzet Hari Ini</div>
+                    <div class="summary-value" id="kOmzetHariIni">Rp 0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Total Omzet Bulan Ini</div>
+                    <div class="summary-value" id="kOmzetBulanIni">Rp 0</div>
+                </div>
+                <div class="summary-card warning">
+                    <div class="summary-label">Total Biaya Operasional Bulan Ini</div>
+                    <div class="summary-value" id="kBiayaBulanIni">Rp 0</div>
+                </div>
+                <div class="summary-card success">
+                    <div class="summary-label">Total Profit Bulan Ini</div>
+                    <div class="summary-value" id="kProfitBulanIni">Rp 0</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-chart-bar"></i> Grafik Keuangan Bulanan</div>
+                <p style="color:var(--text-light);font-size:0.9rem;margin-bottom:8px;">Perbandingan Omzet, Biaya Operasional, dan Profit per bulan (otomatis dari data tersimpan).</p>
+                <div class="chart-container">
+                    <canvas id="keuanganChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-file-invoice-dollar"></i> Laporan Keuangan Bulanan</div>
+                <div style="overflow-x:auto;">
+                    <table id="laporanKeuanganTable">
+                        <thead>
+                            <tr>
+                                <th>Periode</th>
+                                <th>Total Omzet Bulanan</th>
+                                <th>Total Biaya Operasional</th>
+                                <th>Profit Bulanan</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div id="kEmpty" class="empty-state" style="display:none;">
+                    <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+                    <p>Belum ada data keuangan. Tambahkan omzet harian dan biaya operasional terlebih dahulu.</p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /container -->
+</div><!-- /mainApp -->
+
+<!-- ===================== PAYMENT MODAL ===================== -->
+<div class="modal-overlay" id="paymentModal">
+    <div class="modal-box">
+        <h3><i class="fas fa-credit-card"></i> Pembayaran PPh Final UMKM</h3>
+        <div class="modal-info" id="paymentModalInfo">
+            <p><span class="label">Nama WP:</span> <span class="value" id="pmNamaWP">-</span></p>
+            <p><span class="label">Nama Usaha:</span> <span class="value" id="pmNamaUsaha">-</span></p>
+            <p><span class="label">Masa Pajak:</span> <span class="value" id="pmMasaPajak">-</span></p>
+            <p><span class="label">Jenis Pajak:</span> <span class="value">PPh Final UMKM</span></p>
+            <p><span class="label">Kode Pajak:</span> <span class="value">411128-420</span></p>
+            <p><span class="label">Jumlah Pajak Terutang:</span> <span class="value" id="pmJumlahPajak">Rp 0</span></p>
+        </div>
+        <div class="modal-warning">
+            <i class="fas fa-exclamation-circle"></i> Pembayaran akan dilakukan melalui kanal resmi DJP/Coretax. Tax Nyaman tidak menerima pembayaran pajak secara langsung.
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary btn-sm" onclick="openDJP()"><i class="fas fa-external-link-alt"></i> Lanjut ke DJP/Coretax</button>
+            <button class="btn btn-success btn-sm" onclick="showConfirmForm()"><i class="fas fa-check-circle"></i> Saya Sudah Bayar</button>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+            <button class="btn btn-secondary btn-sm" style="width:auto;" onclick="closePaymentModal()"><i class="fas fa-times"></i> Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== CONFIRM PAYMENT MODAL ===================== -->
+<div class="modal-overlay" id="confirmModal">
+    <div class="modal-box">
+        <h3><i class="fas fa-check-circle"></i> Konfirmasi Pembayaran</h3>
+        <form id="confirmForm" onsubmit="saveConfirmPayment(event)">
+            <div class="form-group">
+                <label>Tanggal Bayar *</label>
+                <input type="date" id="cfTanggalBayar" required>
+            </div>
+            <div class="form-group">
+                <label>Nomor NTPN/BPN *</label>
+                <input type="text" id="cfNtpnBpn" required placeholder="Contoh: NTPN-2026-11-0001">
+            </div>
+            <input type="hidden" id="cfBulan">
+            <div class="modal-warning">
+                <i class="fas fa-info-circle"></i> Status pajak akan berubah menjadi Sudah Dibayar hanya jika tanggal bayar dan Nomor NTPN/BPN telah diisi. Bukti bayar resmi tetap diperoleh dari kanal resmi DJP/Coretax.
+            </div>
+            <div class="modal-actions">
+                <button type="submit" class="btn btn-success btn-sm"><i class="fas fa-save"></i> Simpan Konfirmasi</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeConfirmModal()"><i class="fas fa-times"></i> Batal</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================== PPh FINAL EXPIRED WARNING MODAL ===================== -->
+<div class="modal-overlay" id="expiredWarningModal">
+    <div class="modal-box">
+        <h3><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> Masa Penggunaan PPh Final UMKM 0,5% Berakhir</h3>
+        <div class="modal-warning" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;margin-bottom:16px;">
+            <i class="fas fa-info-circle"></i> Masa penggunaan PPh Final UMKM 0,5% untuk Wajib Pajak Orang Pribadi sudah berakhir berdasarkan PP 55/2022. Anda tidak dapat lagi menggunakan skema PPh Final UMKM 0,5% di aplikasi ini untuk tahun pajak tersebut. Silakan menggunakan skema PPh umum atau berkonsultasi dengan DJP/konsultan pajak.
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary btn-sm" onclick="closeExpiredWarning()"><i class="fas fa-check"></i> Mengerti</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+const AMBANG = 500000000;
+const TARIF = 0.005;
+const bulanList = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const tahunList = ['2024','2025','2026','2027','2028'];
+
+let currentUser = null;
+let dbData = [];
+let identityData = {};
+let chartInstance = null;
+let simData = {};
+let currentPaymentBulan = null;
+let arsipData = [];
+
+// ===================== UTILITY =====================
+const formatRupiah = (n) => 'Rp ' + (n||0).toLocaleString('id-ID');
+const parseNum = (v) => parseInt(v) || 0;
+const hashPassword = (pwd) => btoa(pwd.split('').reverse().join('') + 'taxnyaman_salt_2024');
+const generateId = () => Date.now().toString(36) + Math.random().toString(36).substr(2);
+const todayStr = () => new Date().toISOString().split('T')[0];
+
+// ===================== PPh Final EXPIRATION HELPERS =====================
+function isPPhFinalExpired(tahunTerdaftar, tahunPajak) {
+    if (!tahunTerdaftar || !tahunPajak) return false;
+    const mulai = parseInt(tahunTerdaftar);
+    const pajak = parseInt(tahunPajak);
+    if (isNaN(mulai) || isNaN(pajak)) return false;
+    const lamaPenggunaan = pajak - mulai + 1;
+    return lamaPenggunaan > 7;
+}
+
+function showExpiredWarning() {
+    document.getElementById('expiredWarningModal').classList.add('active');
+}
+
+function closeExpiredWarning() {
+    document.getElementById('expiredWarningModal').classList.remove('active');
+}
+
+// ===================== PASSWORD VISIBILITY TOGGLE =====================
+function togglePasswordVisibility(inputId, iconId) {
+    const input = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+    } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+    }
+}
+
+// ===================== STORAGE KEY (per user) =====================
+function storageKey(type) {
+    if (!currentUser) return 'taxnyaman_' + type;
+    return 'taxnyaman_' + type + '_' + currentUser.email.replace(/[^a-zA-Z0-9]/g, '_');
+}
+
+function saveToStorage(key, data) {
+    const k = storageKey(key);
+    localStorage.setItem(k, JSON.stringify(data));
+}
+function loadFromStorage(key, defaultVal) {
+    const k = storageKey(key);
+    const v = localStorage.getItem(k);
+    return v ? JSON.parse(v) : defaultVal;
+}
+
+// ===================== AUTH: REGISTER =====================
+function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const email = document.getElementById('regEmail').value.trim().toLowerCase();
+    const password = document.getElementById('regPassword').value;
+    const confirm = document.getElementById('regConfirm').value;
+    const errorEl = document.getElementById('regError');
+
+    if (password !== confirm) {
+        errorEl.textContent = 'Password dan konfirmasi tidak cocok.';
+        errorEl.style.display = 'block'; return;
+    }
+    if (password.length < 6) {
+        errorEl.textContent = 'Password minimal 6 karakter.';
+        errorEl.style.display = 'block'; return;
+    }
+
+    let usersDB = [];
+    try {
+        const raw = localStorage.getItem('taxnyaman_usersDB');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            usersDB = Array.isArray(parsed) ? parsed : [];
+        }
+    } catch (e) {
+        usersDB = [];
+    }
+
+    if (usersDB.find(u => u.email && u.email.toLowerCase() === email)) {
+        errorEl.textContent = 'Email sudah terdaftar. Silakan Sign In.';
+        errorEl.style.display = 'block'; return;
+    }
+
+    const newUser = { name, email, password: hashPassword(password), created: new Date().toISOString() };
+    usersDB.push(newUser);
+
+    try {
+        localStorage.setItem('taxnyaman_usersDB', JSON.stringify(usersDB));
+    } catch (e) {
+        errorEl.textContent = 'Gagal menyimpan data akun. Penyimpanan penuh atau browser tidak mendukung.';
+        errorEl.style.display = 'block'; return;
+    }
+
+    currentUser = { name, email };
+    saveCurrentUser();
+
+    errorEl.style.display = 'none';
+    initUserData();
+    showMainApp();
+}
+
+// ===================== AUTH: LOGIN =====================
+function handleLogin(e) {
+    e.preventDefault();
+    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+    const errorEl = document.getElementById('loginError');
+
+    let usersDB = [];
+    try {
+        const raw = localStorage.getItem('taxnyaman_usersDB');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            usersDB = Array.isArray(parsed) ? parsed : [];
+        }
+    } catch (e) {
+        usersDB = [];
+    }
+
+    const user = usersDB.find(u => u.email && u.email.toLowerCase() === email && u.password === hashPassword(password));
+
+    if (!user) {
+        errorEl.textContent = 'Email atau password salah.';
+        errorEl.style.display = 'block'; return;
+    }
+
+    currentUser = { name: user.name, email: user.email };
+    saveCurrentUser();
+    errorEl.style.display = 'none';
+    initUserData();
+    showMainApp();
+}
+
+// ===================== AUTH: LOGOUT =====================
+function handleLogout() {
+    if (!confirm('Yakin ingin keluar?')) return;
+    currentUser = null;
+    localStorage.removeItem('taxnyaman_currentUser');
+    document.getElementById('loginForm').reset();
+    document.getElementById('registerForm').reset();
+    document.getElementById('authScreen').style.display = 'flex';
+    document.getElementById('mainApp').style.display = 'none';
+}
+
+function saveCurrentUser() {
+    try {
+        localStorage.setItem('taxnyaman_currentUser', JSON.stringify(currentUser));
+    } catch (e) {
+        console.error('Gagal menyimpan session user:', e);
+    }
+}
+function loadCurrentUser() {
+    try {
+        const saved = localStorage.getItem('taxnyaman_currentUser');
+        if (saved) {
+            currentUser = JSON.parse(saved);
+            return currentUser && currentUser.email ? true : false;
+        }
+    } catch (e) {
+        currentUser = null;
+    }
+    return false;
+}
+
+// ===================== INIT USER DATA =====================
+function initUserData() {
+    try {
+        dbData = loadFromStorage('db', []);
+        if (!Array.isArray(dbData)) dbData = [];
+        // Backward compatibility: ensure ntpnBpn field exists on all records
+        dbData.forEach(d => { if (!d.hasOwnProperty('ntpnBpn')) d.ntpnBpn = ''; });
+    } catch (e) {
+        dbData = [];
+    }
+
+    try {
+        identityData = loadFromStorage('identity', {});
+        if (typeof identityData !== 'object' || identityData === null) identityData = {};
+    } catch (e) {
+        identityData = {};
+    }
+
+    try {
+        arsipData = loadFromStorage('arsip', []);
+        if (!Array.isArray(arsipData)) arsipData = [];
+    } catch (e) {
+        arsipData = [];
+    }
+
+    document.getElementById('headerUserName').textContent = currentUser ? currentUser.name : '-';
+    document.getElementById('headerUserEmail').textContent = currentUser ? currentUser.email : '-';
+
+    renderIdentity();
+    renderDatabase();
+}
+
+// ===================== SHOW MAIN APP =====================
+function showMainApp() {
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('mainApp').style.display = 'block';
+
+    const mcAlert = document.getElementById('microcopyAlert');
+    if (mcAlert) mcAlert.style.display = 'flex';
+
+    renderIdentity();
+    renderDatabase();
+}
+
+// ===================== AUTH TAB SWITCH =====================
+function switchAuthTab(tab) {
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    document.querySelectorAll('.auth-tabs button').forEach(b => b.classList.remove('active'));
+
+    if (tab === 'login') {
+        document.getElementById('loginForm').classList.add('active');
+        document.getElementById('tabLogin').classList.add('active');
+    } else {
+        document.getElementById('registerForm').classList.add('active');
+        document.getElementById('tabRegister').classList.add('active');
+    }
+}
+
+// ===================== SECTION NAVIGATION =====================
+function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+
+    if (id === 'dashboard') renderDashboard();
+    if (id === 'simulasi') renderSimulasi();
+    if (id === 'report') renderReport();
+    if (id === 'arsip') renderArsip();
+    if (id === 'database') { 
+        renderDatabase(); 
+        prefillDbForm(); 
+        // Check if PPh Final has expired for current tax year
+        const tahunPajakInput = document.getElementById('tahunPajak');
+        if (tahunPajakInput && identityData.tahunMulaiUsaha) {
+            if (isPPhFinalExpired(identityData.tahunMulaiUsaha, tahunPajakInput.value)) {
+                showExpiredWarning();
+            }
+        }
+    }
+    if (id === 'identitas') renderIdentity();
+}
+
+// ===================== IDENTITY FUNCTIONS =====================
+function saveIdentity(e) {
+    e.preventDefault();
+    identityData = {
+        namaWP: document.getElementById('iNamaWP').value,
+        nik: document.getElementById('iNIK').value,
+        npwp: document.getElementById('iNPWP').value,
+        alamatWP: document.getElementById('iAlamatWP').value,
+        namaUsaha: document.getElementById('iNamaUsaha').value,
+        jenisUsaha: document.getElementById('iJenisUsaha').value,
+        alamatUsaha: document.getElementById('iAlamatUsaha').value,
+        telepon: document.getElementById('iTelepon').value,
+        email: document.getElementById('iEmail').value,
+        platformUsaha: document.getElementById('iPlatformUsaha').value,
+        tahunMulaiUsaha: document.getElementById('iTahunMulaiUsaha').value
+    };
+    saveToStorage('identity', identityData);
+    renderIdentity();
+    alert('Data identitas berhasil disimpan!');
+}
+
+function renderIdentity() {
+    if (identityData && identityData.namaWP) {
+        document.getElementById('iNamaWP').value = identityData.namaWP || '';
+        document.getElementById('iNIK').value = identityData.nik || '';
+        document.getElementById('iNPWP').value = identityData.npwp || '';
+        document.getElementById('iAlamatWP').value = identityData.alamatWP || '';
+        document.getElementById('iNamaUsaha').value = identityData.namaUsaha || '';
+        document.getElementById('iJenisUsaha').value = identityData.jenisUsaha || '';
+        document.getElementById('iAlamatUsaha').value = identityData.alamatUsaha || '';
+        document.getElementById('iTelepon').value = identityData.telepon || '';
+        document.getElementById('iEmail').value = identityData.email || '';
+        document.getElementById('iPlatformUsaha').value = identityData.platformUsaha || '';
+        document.getElementById('iTahunMulaiUsaha').value = identityData.tahunMulaiUsaha || '';
+
+        document.getElementById('profilePreview').style.display = 'block';
+        document.getElementById('pvNamaWP').textContent = identityData.namaWP || '-';
+        document.getElementById('pvNIK').textContent = identityData.nik || '-';
+        document.getElementById('pvNPWP').textContent = identityData.npwp || '-';
+        document.getElementById('pvAlamatWP').textContent = identityData.alamatWP || '-';
+        document.getElementById('pvNamaUsaha').textContent = identityData.namaUsaha || '-';
+        document.getElementById('pvJenisUsaha').textContent = identityData.jenisUsaha || '-';
+        document.getElementById('pvAlamatUsaha').textContent = identityData.alamatUsaha || '-';
+        document.getElementById('pvTelepon').textContent = identityData.telepon || '-';
+        document.getElementById('pvEmail').textContent = identityData.email || '-';
+        document.getElementById('pvPlatformUsaha').textContent = identityData.platformUsaha || '-';
+        document.getElementById('pvTahunMulaiUsaha').textContent = identityData.tahunMulaiUsaha || '-';
+
+        const welcome = document.getElementById('identityWelcome');
+        if (welcome) welcome.style.display = 'none';
+    } else {
+        document.getElementById('profilePreview').style.display = 'none';
+        const welcome = document.getElementById('identityWelcome');
+        if (welcome) welcome.style.display = 'block';
+    }
+}
+
+function clearIdentity() {
+    if (!confirm('Yakin hapus data identitas?')) return;
+    identityData = {};
+    saveToStorage('identity', identityData);
+    document.getElementById('identityForm').reset();
+    renderIdentity();
+}
+
+function loadSampleIdentity() {
+    identityData = {
+        namaWP: 'Dea Liana Sari',
+        nik: '3175091234567890',
+        npwp: '',
+        alamatWP: 'Jl. Mawar No. 12, Kel. Cempaka, Kec. Melati, Jakarta Selatan, DKI Jakarta 12345',
+        namaUsaha: 'Toko Kue Dea',
+        jenisUsaha: 'F&B / Kuliner',
+        alamatUsaha: 'Jl. Angkasa No. 45, Blok C2, Kel. Bintang, Kec. Galaxy, Jakarta Selatan',
+        telepon: '0831-5086-1160',
+        email: 'dealianasari76@gmail.com',
+        platformUsaha: 'Hybrid',
+        tahunMulaiUsaha: '2020'
+    };
+    saveToStorage('identity', identityData);
+    renderIdentity();
+}
+
+function prefillDbForm() {
+    document.getElementById('dbNamaUsaha').value = identityData.namaUsaha || '';
+    document.getElementById('dbJenisUsaha').value = identityData.jenisUsaha || '';
+}
+
+// ===================== TAX CALCULATION ENGINE =====================
+function calculateTax(dataArray) {
+    // Group data by tahun, calculate per tahun
+    const byTahun = {};
+    dataArray.forEach(d => {
+        const t = d.tahun || '2026';
+        if (!byTahun[t]) byTahun[t] = [];
+        byTahun[t].push(d);
+    });
+
+    let allResults = [];
+    let totalOmzet = 0;
+    let totalTaxable = 0;
+    let totalTax = 0;
+
+    Object.keys(byTahun).sort().forEach(tahun => {
+        const items = byTahun[tahun];
+        let sorted = [...items].sort((a, b) => bulanList.indexOf(a.bulan) - bulanList.indexOf(b.bulan));
+        let cumulative = 0;
+        let yearTaxable = 0;
+        let yearTax = 0;
+        let prevCumulative = 0;
+
+        for (let item of sorted) {
+            cumulative += parseNum(item.omzet);
+            let taxable = 0;
+            if (cumulative > AMBANG) {
+                if (prevCumulative < AMBANG) {
+                    taxable = cumulative - AMBANG;
+                } else {
+                    taxable = parseNum(item.omzet);
+                }
+            }
+            let tax = Math.round(taxable * TARIF);
+            yearTaxable += taxable;
+            yearTax += tax;
+
+            // STATUS: 3 types
+            let status = 'Bebas Pajak';
+            if (tax > 0) {
+                status = (item.tanggalBayar && item.ntpnBpn) ? 'Sudah Dibayar' : 'Pajak Terutang / Belum Bayar';
+            }
+
+            // Auto-generate memo/catatan
+            let memo = '';
+            if (tax === 0) {
+                memo = 'Omzet bulan ini belum terkena PPh Final.';
+            } else if (tax > 0 && !(item.tanggalBayar && item.ntpnBpn)) {
+                memo = 'PPh Final terutang bulan ini: ' + formatRupiah(tax);
+            } else if (tax > 0 && item.tanggalBayar && item.ntpnBpn) {
+                memo = 'Pajak sudah dibayar pada ' + item.tanggalBayar + ' dengan NTPN/BPN ' + item.ntpnBpn;
+            }
+
+            allResults.push({
+                ...item,
+                cumulative,
+                taxable,
+                tax,
+                status,
+                prevCumulative,
+                memo
+            });
+            prevCumulative = cumulative;
+        }
+
+        totalOmzet += cumulative;
+        totalTaxable += yearTaxable;
+        totalTax += yearTax;
+    });
+
+    return { details: allResults, totalOmzet, totalTaxable, totalTax };
+}
+
+// ===================== DATABASE FUNCTIONS =====================
+function saveData(e) {
+    e.preventDefault();
+    const bulan = document.getElementById('bulan').value;
+    const tahun = document.getElementById('tahunPajak').value;
+    if (!bulan) return alert('Pilih bulan terlebih dahulu');
+
+    // Check PPh Final expiration
+    if (identityData.tahunMulaiUsaha) {
+        if (isPPhFinalExpired(identityData.tahunMulaiUsaha, tahun)) {
+            showExpiredWarning();
+            return;
+        }
+    }
+
+    // Remove existing data for same month & year
+    dbData = dbData.filter(d => !(d.bulan === bulan && (d.tahun || '2026') === tahun));
+
+    const omzetVal = parseNum(document.getElementById('omzet').value);
+
+    // Calculate tax to generate auto memo
+    const tempData = [...dbData, {
+        id: Date.now(), bulan, tahun, omzet: omzetVal,
+        tanggalBayar: ''
+    }];
+    const calcPreview = calculateTax(tempData);
+    const thisMonth = calcPreview.details.find(d => d.bulan === bulan && (d.tahun || '2026') === tahun);
+
+    // Read optional payment fields
+    const tanggalBayarVal = document.getElementById('tanggalBayar').value || '';
+    const ntpnBpnVal = document.getElementById('ntpnBpn').value.trim() || '';
+
+    // Auto-generate memo
+    let autoMemo = '';
+    if (thisMonth) {
+        if (thisMonth.tax === 0) {
+            autoMemo = 'Omzet bulan ini belum terkena PPh Final.';
+        } else if (thisMonth.tax > 0 && tanggalBayarVal && ntpnBpnVal) {
+            autoMemo = 'Pajak sudah dibayar pada ' + tanggalBayarVal + ' dengan NTPN/BPN ' + ntpnBpnVal;
+        } else if (thisMonth.tax > 0) {
+            autoMemo = 'PPh Final terutang bulan ini: ' + formatRupiah(thisMonth.tax);
+        }
+    }
+
+    const newData = {
+        id: Date.now(),
+        bulan,
+        tahun,
+        namaUsaha: document.getElementById('dbNamaUsaha').value || identityData.namaUsaha || 'Usaha Saya',
+        jenisUsaha: document.getElementById('dbJenisUsaha').value || identityData.jenisUsaha || 'UMKM',
+        omzet: omzetVal,
+        biaya: parseNum(document.getElementById('biaya').value),
+        tanggalBayar: tanggalBayarVal,
+        ntpnBpn: ntpnBpnVal,
+        catatan: autoMemo
+    };
+    dbData.push(newData);
+    saveToStorage('db', dbData);
+    renderDatabase();
+    document.getElementById('dataForm').reset();
+    prefillDbForm();
+    document.getElementById('catatan').value = autoMemo;
+    alert('Data berhasil disimpan!\n\nCatatan otomatis: ' + autoMemo);
+}
+
+function deleteData(id) {
+    if (!confirm('Yakin hapus data ini?')) return;
+    dbData = dbData.filter(d => d.id !== id);
+    saveToStorage('db', dbData);
+    renderDatabase();
+}
+
+function clearAllData() {
+    if (!confirm('Yakin hapus SEMUA data transaksi?')) return;
+    dbData = [];
+    saveToStorage('db', dbData);
+    renderDatabase();
+}
+
+function loadSampleData() {
+    const tahun = '2026';
+    const sample = [
+        { bulan: 'Januari', omzet: 42000000, biaya: 25000000 },
+        { bulan: 'Februari', omzet: 38000000, biaya: 22000000 },
+        { bulan: 'Maret', omzet: 45000000, biaya: 26000000 },
+        { bulan: 'April', omzet: 52000000, biaya: 28000000 },
+        { bulan: 'Mei', omzet: 48000000, biaya: 27000000 },
+        { bulan: 'Juni', omzet: 55000000, biaya: 30000000 },
+        { bulan: 'Juli', omzet: 61000000, biaya: 32000000 },
+        { bulan: 'Agustus', omzet: 58000000, biaya: 31000000 },
+        { bulan: 'September', omzet: 53000000, biaya: 29000000 },
+        { bulan: 'Oktober', omzet: 49000000, biaya: 27500000 },
+        { bulan: 'November', omzet: 62000000, biaya: 33000000, tanggalBayar: '2026-11-15', ntpnBpn: 'NTPN-2026-11-0001' },
+        { bulan: 'Desember', omzet: 70000000, biaya: 35000000, tanggalBayar: '2026-12-15', ntpnBpn: 'NTPN-2026-12-0002' }
+    ];
+
+    // Clear existing data first
+    dbData = [];
+
+    dbData = sample.map((s, i) => {
+        const memo = (s.tanggalBayar && s.ntpnBpn)
+            ? 'Pajak sudah dibayar pada ' + s.tanggalBayar + ' dengan NTPN/BPN ' + s.ntpnBpn
+            : (s.tanggalBayar ? 'Pajak sudah dibayar pada ' + s.tanggalBayar + ' (NTPN/BPN belum diisi)' : 'Omzet bulan ini belum terkena PPh Final.');
+
+        return {
+            id: 1000 + i,
+            tahun,
+            namaUsaha: identityData.namaUsaha || 'Toko Kue Dea',
+            jenisUsaha: identityData.jenisUsaha || 'F&B / Kuliner',
+            ...s,
+            catatan: memo
+        };
+    });
+
+    saveToStorage('db', dbData);
+    renderDatabase();
+    alert('Data contoh berhasil dimuat!');
+}
+
+function renderDatabase() {
+    const tbody = document.querySelector('#dataTable tbody');
+    const empty = document.getElementById('dbEmpty');
+    const calc = calculateTax(dbData);
+
+    if (dbData.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+    }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = calc.details.map(d => {
+        let badgeClass = 'badge-gray';
+        if (d.status === 'Sudah Dibayar') badgeClass = 'badge-green';
+        else if (d.status === 'Pajak Terutang / Belum Bayar') badgeClass = 'badge-orange';
+
+        // Payment buttons for unpaid tax
+        let payButtons = '';
+        const uid = d.id;
+        if (d.status === 'Pajak Terutang / Belum Bayar') {
+            payButtons = `<div style="display:flex;flex-direction:column;gap:4px;">
+                <button class="btn-pay" onclick="openPaymentModal('${d.bulan}', ${d.tax})"><i class="fas fa-external-link-alt"></i> Bayar Sekarang</button>
+                <button class="btn-confirm-pay" onclick="togglePayDateForm(${uid})"><i class="fas fa-check"></i> Sudah bayar? klik disini</button>
+                <div class="pay-date-form" id="payForm_${uid}">
+                    <label>Tanggal Bayar:</label>
+                    <input type="date" id="payDate_${uid}" required>
+                    <label>NTPN/BPN:</label>
+                    <input type="text" id="payNtpn_${uid}" required placeholder="NTPN/BPN" style="padding:6px 10px;border:2px solid #bbf7d0;border-radius:8px;font-size:0.85rem;font-family:inherit;">
+                    <button class="btn btn-success btn-sm" onclick="savePayDate(${uid})"><i class="fas fa-check"></i> Konfirmasi</button>
+                </div>
+            </div>`;
+        }
+
+        return `<tr>
+            <td>${d.bulan}</td>
+            <td>${d.tahun || '2026'}</td>
+            <td>${d.namaUsaha}</td>
+            <td>${d.jenisUsaha}</td>
+            <td>${formatRupiah(d.omzet)}</td>
+            <td>${formatRupiah(d.biaya)}</td>
+            <td>${formatRupiah(d.cumulative)}</td>
+            <td>${formatRupiah(d.taxable)}</td>
+            <td>${formatRupiah(d.tax)}</td>
+            <td>${d.tanggalBayar || '-'}</td>
+            <td>${d.ntpnBpn || '-'}</td>
+            <td><span class="badge ${badgeClass}">${d.status}</span></td>
+            <td>${d.memo || d.catatan || '-'}${payButtons}</td>
+            <td class="no-print action-btns">
+                <button class="btn btn-danger btn-sm" style="padding:6px 12px;font-size:0.8rem;" onclick="deleteData(${d.id})"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>`;
+    }).join('') + `
+        <tr style="font-weight:bold;background:var(--bg);">
+            <td colspan="4">TOTAL TAHUN INI</td>
+            <td>${formatRupiah(calc.totalOmzet)}</td>
+            <td>${formatRupiah(dbData.reduce((a, b) => a + parseNum(b.biaya), 0))}</td>
+            <td></td>
+            <td>${formatRupiah(calc.totalTaxable)}</td>
+            <td>${formatRupiah(calc.totalTax)}</td>
+            <td colspan="2"></td>
+            <td colspan="2">${calc.details.some(d => d.status === 'Pajak Terutang / Belum Bayar') ? '<span class="badge badge-orange">Ada yang Belum Bayar</span>' : '<span class="badge badge-green">Semua Lunas</span>'}</td>
+            <td class="no-print"></td>
+        </tr>`;
+}
+
+// Toggle inline pay date form
+function togglePayDateForm(id) {
+    const form = document.getElementById('payForm_' + id);
+    if (form) {
+        form.classList.toggle('show');
+    }
+}
+
+// Save pay date inline
+function savePayDate(id) {
+    const dateInput = document.getElementById('payDate_' + id);
+    const ntpnInput = document.getElementById('payNtpn_' + id);
+    if (!dateInput || !dateInput.value) {
+        alert('Pilih tanggal bayar terlebih dahulu');
+        return;
+    }
+    if (!ntpnInput || !ntpnInput.value.trim()) {
+        alert('Nomor NTPN/BPN wajib diisi agar status dapat berubah menjadi Sudah Dibayar.');
+        return;
+    }
+
+    const item = dbData.find(d => d.id === id);
+    if (item) {
+        item.tanggalBayar = dateInput.value;
+        item.ntpnBpn = ntpnInput.value.trim();
+        item.catatan = 'Pajak sudah dibayar pada ' + dateInput.value + ' dengan NTPN/BPN ' + ntpnInput.value.trim();
+        saveToStorage('db', dbData);
+        renderDatabase();
+        alert('Status pembayaran berhasil diperbarui menjadi Sudah Dibayar!');
+    }
+}
+
+// ===================== DASHBOARD =====================
+function renderDashboard() {
+    const calc = calculateTax(dbData);
+    document.getElementById('dTotalOmzet').textContent = formatRupiah(calc.totalOmzet);
+    document.getElementById('dOmzetKena').textContent = formatRupiah(calc.totalTaxable);
+    document.getElementById('dPPhFinal').textContent = formatRupiah(calc.totalTax);
+    document.getElementById('dSisaAmbang').textContent = formatRupiah(Math.max(0, AMBANG - calc.totalOmzet));
+    document.getElementById('dBelumBayar').textContent = calc.details.filter(d => d.status === 'Pajak Terutang / Belum Bayar').length;
+
+    const tbody = document.querySelector('#dashTable tbody');
+    tbody.innerHTML = calc.details.map(d => {
+        let badgeClass = 'badge-gray';
+        let dotClass = 'gray';
+        if (d.status === 'Sudah Dibayar') { badgeClass = 'badge-green'; dotClass = 'green'; }
+        else if (d.status === 'Pajak Terutang / Belum Bayar') { badgeClass = 'badge-orange'; dotClass = 'orange'; }
+        return `<tr>
+            <td>${d.bulan}</td>
+            <td>${formatRupiah(d.omzet)}</td>
+            <td>${formatRupiah(d.tax)}</td>
+            <td><span class="status-dot ${dotClass}"></span><span class="badge ${badgeClass}">${d.status}</span></td>
+            <td>${formatRupiah(d.cumulative)}</td>
+        </tr>`;
+    }).join('');
+
+    // Chart
+    const ctx = document.getElementById('mainChart').getContext('2d');
+    const labels = bulanList;
+    const omzetData = bulanList.map(b => {
+        const item = calc.details.find(d => d.bulan === b);
+        return item ? item.omzet : 0;
+    });
+    const taxData = bulanList.map(b => {
+        const item = calc.details.find(d => d.bulan === b);
+        return item ? item.tax : 0;
+    });
+
+    if (chartInstance) chartInstance.destroy();
+    chartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Omzet Bulanan (Rp)',
+                    data: omzetData,
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderColor: 'rgb(59, 130, 246)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0,
+                    pointBackgroundColor: 'rgb(59, 130, 246)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    yAxisID: 'y'
+                },
+                {
+                    label: 'PPh Final (Rp)',
+                    data: taxData,
+                    backgroundColor: 'rgba(220, 38, 38, 0.1)',
+                    borderColor: 'rgb(220, 38, 38)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0,
+                    pointBackgroundColor: 'rgb(220, 38, 38)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            scales: {
+                y: {
+                    type: 'linear', display: true, position: 'left',
+                    ticks: { callback: v => 'Rp ' + (v / 1000000).toFixed(0) + 'M' }
+                },
+                y1: {
+                    type: 'linear', display: true, position: 'right',
+                    grid: { drawOnChartArea: false },
+                    ticks: { callback: v => 'Rp ' + v.toLocaleString('id-ID') }
+                }
+            },
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return context.dataset.label + ': ' + formatRupiah(context.raw);
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+// ===================== PAYMENT MODAL =====================
+function openPaymentModal(bulan, tax) {
+    currentPaymentBulan = bulan;
+    document.getElementById('pmNamaWP').textContent = identityData.namaWP || '-';
+    document.getElementById('pmNamaUsaha').textContent = identityData.namaUsaha || '-';
+    document.getElementById('pmMasaPajak').textContent = bulan;
+    document.getElementById('pmJumlahPajak').textContent = formatRupiah(tax);
+    document.getElementById('paymentModal').classList.add('active');
+}
+
+function closePaymentModal() {
+    document.getElementById('paymentModal').classList.remove('active');
+    currentPaymentBulan = null;
+}
+
+function openDJP() {
+    window.open('https://coretaxdjp.pajak.go.id/', '_blank');
+}
+
+function showConfirmForm() {
+    const selectedBulan = currentPaymentBulan;
+    document.getElementById('paymentModal').classList.remove('active');
+    if (selectedBulan) {
+        document.getElementById('cfBulan').value = selectedBulan;
+        document.getElementById('cfTanggalBayar').value = todayStr();
+        document.getElementById('cfNtpnBpn').value = '';
+    }
+    document.getElementById('confirmModal').classList.add('active');
+}
+
+function closeConfirmModal() {
+    document.getElementById('confirmModal').classList.remove('active');
+    document.getElementById('confirmForm').reset();
+    document.getElementById('cfNtpnBpn').value = '';
+    currentPaymentBulan = null;
+}
+
+function saveConfirmPayment(e) {
+    e.preventDefault();
+    const bulan = document.getElementById('cfBulan').value;
+    const tanggalBayar = document.getElementById('cfTanggalBayar').value;
+    const ntpnBpn = document.getElementById('cfNtpnBpn').value.trim();
+
+    if (!bulan) {
+        alert('Data bulan pembayaran tidak ditemukan. Silakan ulangi dari tombol Bayar Sekarang.');
+        return;
+    }
+
+    if (!ntpnBpn) {
+        alert('Nomor NTPN/BPN wajib diisi agar status dapat berubah menjadi Sudah Dibayar.');
+        return;
+    }
+
+    // Find and update the data
+    const item = dbData.find(d => d.bulan === bulan);
+    if (item) {
+        item.tanggalBayar = tanggalBayar;
+        item.ntpnBpn = ntpnBpn;
+        item.catatan = 'Pajak sudah dibayar pada ' + tanggalBayar + ' dengan NTPN/BPN ' + ntpnBpn;
+        saveToStorage('db', dbData);
+        renderDatabase();
+        alert('Konfirmasi pembayaran berhasil disimpan!\n\nStatus: Sudah Dibayar\nCatatan: ' + item.catatan);
+    }
+    closeConfirmModal();
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('active');
+    }
+}
+
+// ===================== SIMULASI WHAT-IF =====================
+function renderSimulasi() {
+    const tbody = document.getElementById('simBody');
+
+    if (Object.keys(simData).length === 0) {
+        dbData.forEach(d => { simData[d.bulan] = parseNum(d.omzet); });
+    }
+
+    let html = '';
+    let cumulative = 0;
+    let totalOmzet = 0;
+    let totalTax = 0;
+
+    bulanList.forEach(bulan => {
+        const val = simData[bulan] || 0;
+        cumulative += val;
+        let taxable = 0;
+        if (cumulative > AMBANG) {
+            const prev = cumulative - val;
+            if (prev < AMBANG) taxable = cumulative - AMBANG;
+            else taxable = val;
+        }
+        const tax = Math.round(taxable * TARIF);
+        totalOmzet += val;
+        totalTax += tax;
+
+        html += `<tr>
+            <td>${bulan}</td>
+            <td><input type="number" value="${val}" onchange="updateSimulasi('${bulan}', this.value)"></td>
+            <td>${formatRupiah(cumulative)}</td>
+            <td>${formatRupiah(taxable)}</td>
+            <td>${formatRupiah(tax)}</td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = html + `<tr style="font-weight:bold;background:var(--bg);">
+        <td>TOTAL</td>
+        <td>${formatRupiah(totalOmzet)}</td>
+        <td></td>
+        <td></td>
+        <td>${formatRupiah(totalTax)}</td>
+    </tr>`;
+
+    document.getElementById('simTotalOmzet').textContent = formatRupiah(totalOmzet);
+    document.getElementById('simTotalPPh').textContent = formatRupiah(totalTax);
+}
+
+function updateSimulasi(bulan, value) {
+    simData[bulan] = parseNum(value);
+    renderSimulasi();
+}
+
+// ===================== REPORT =====================
+function renderReport() {
+    const calc = calculateTax(dbData);
+
+    // Identity
+    document.getElementById('rNamaWP').textContent = identityData.namaWP || '-';
+    document.getElementById('rNIK').textContent = identityData.nik || '-';
+    document.getElementById('rNPWP').textContent = identityData.npwp || '-';
+    document.getElementById('rAlamatWP').textContent = identityData.alamatWP || '-';
+    document.getElementById('rTelepon').textContent = identityData.telepon || '-';
+    document.getElementById('rEmail').textContent = identityData.email || '-';
+    document.getElementById('rNamaUsaha').textContent = identityData.namaUsaha || '-';
+    document.getElementById('rJenisUsaha').textContent = identityData.jenisUsaha || '-';
+    document.getElementById('rAlamatUsaha').textContent = identityData.alamatUsaha || '-';
+    document.getElementById('rPlatformUsaha').textContent = identityData.platformUsaha || '-';
+    document.getElementById('rTahunMulaiUsaha').textContent = identityData.tahunMulaiUsaha || '-';
+    document.getElementById('rTanggalCetak').textContent = todayStr();
+    document.getElementById('rNamaWPTandaTangan').textContent = identityData.namaWP || '-';
+
+    // Tax summary
+    document.getElementById('rTotalOmzet').textContent = formatRupiah(calc.totalOmzet);
+    document.getElementById('rTotalBiaya').textContent = formatRupiah(dbData.reduce((a, b) => a + parseNum(b.biaya), 0));
+    document.getElementById('rOmzetKena').textContent = formatRupiah(calc.totalTaxable);
+    document.getElementById('rTotalPPh').textContent = formatRupiah(calc.totalTax);
+
+    const adaBelumBayar = calc.details.some(d => d.status === 'Pajak Terutang / Belum Bayar');
+    document.getElementById('rStatusBayar').textContent = adaBelumBayar ? 'Ada yang Belum Bayar' : 'Semua Lunas';
+
+    // Table
+    const tbody = document.querySelector('#reportTable tbody');
+    tbody.innerHTML = calc.details.map(d => {
+        let statusBadge = '';
+        if (d.status === 'Sudah Dibayar') statusBadge = '<span class="badge badge-green">Sudah Dibayar</span>';
+        else if (d.status === 'Pajak Terutang / Belum Bayar') statusBadge = '<span class="badge badge-orange">Pajak Terutang / Belum Bayar</span>';
+        else statusBadge = '<span class="badge badge-gray">Bebas Pajak</span>';
+        return `<tr>
+            <td>${d.bulan}</td>
+            <td>${formatRupiah(d.omzet)}</td>
+            <td>${formatRupiah(d.biaya)}</td>
+            <td>${formatRupiah(d.taxable)}</td>
+            <td>${formatRupiah(d.tax)}</td>
+            <td>${statusBadge}</td>
+            <td>${d.memo || d.catatan || '-'}</td>
+        </tr>`;
+    }).join('') + `<tr style="font-weight:bold;background:#f8fafc;">
+        <td>TOTAL</td>
+        <td>${formatRupiah(calc.totalOmzet)}</td>
+        <td>${formatRupiah(dbData.reduce((a,b)=>a+parseNum(b.biaya),0))}</td>
+        <td>${formatRupiah(calc.totalTaxable)}</td>
+        <td>${formatRupiah(calc.totalTax)}</td>
+        <td colspan="2"></td>
+    </tr>`;
+}
+
+// ===================== ARSIP BUKTI BAYAR =====================
+function handleFileSelect(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('File terlalu besar. Maksimal 5MB.');
+        input.value = '';
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        document.getElementById('arsipFileData').value = e.target.result;
+        document.getElementById('arsipFileName').value = file.name;
+        document.getElementById('uploadText').textContent = 'File dipilih: ' + file.name;
+        document.getElementById('uploadBox').style.borderColor = 'var(--success)';
+        document.getElementById('uploadBox').style.background = '#f0fdf4';
+    };
+    reader.readAsDataURL(file);
+}
+
+function saveArsip(e) {
+    e.preventDefault();
+    const bulan = document.getElementById('arsipBulan').value;
+    const tahun = document.getElementById('arsipTahun').value;
+    const fileData = document.getElementById('arsipFileData').value;
+    const fileName = document.getElementById('arsipFileName').value;
+
+    if (!bulan) return alert('Pilih bulan terlebih dahulu');
+    if (!fileData) return alert('Pilih file bukti bayar terlebih dahulu');
+
+    const newArsip = {
+        id: Date.now(),
+        bulan,
+        tahun,
+        fileName,
+        fileData,
+        uploadedAt: todayStr()
+    };
+    arsipData.push(newArsip);
+    saveToStorage('arsip', arsipData);
+    renderArsip();
+
+    // Reset form
+    document.getElementById('arsipForm').reset();
+    document.getElementById('arsipFileData').value = '';
+    document.getElementById('arsipFileName').value = '';
+    document.getElementById('uploadText').textContent = 'Klik untuk upload file BPN / NTPN / Bukti Transaksi Pembayaran Pajak';
+    document.getElementById('uploadBox').style.borderColor = 'var(--border)';
+    document.getElementById('uploadBox').style.background = 'var(--bg)';
+
+    alert('Arsip bukti bayar berhasil disimpan!');
+}
+
+function deleteArsip(id) {
+    if (!confirm('Yakin hapus arsip ini?')) return;
+    arsipData = arsipData.filter(a => a.id !== id);
+    saveToStorage('arsip', arsipData);
+    renderArsip();
+}
+
+function renderArsip() {
+    const listDiv = document.getElementById('arsipList');
+
+    if (arsipData.length === 0) {
+        listDiv.innerHTML = `<div class="empty-state">
+            <i class="fas fa-inbox" style="font-size:3rem;margin-bottom:12px;color:var(--border);"></i>
+            <p>Belum ada arsip bukti bayar.</p>
+        </div>`;
+        return;
+    }
+
+    listDiv.innerHTML = arsipData.map(a => {
+        const fileExt = a.fileName.split('.').pop().toLowerCase();
+        const isImage = ['jpg','jpeg','png'].includes(fileExt);
+        let preview = '';
+        if (isImage) {
+            preview = `<img src="${a.fileData}" style="max-width:100%;max-height:200px;border-radius:8px;margin-top:8px;" alt="Preview">`;
+        } else {
+            preview = `<div style="margin-top:8px;padding:12px;background:#f8fafc;border-radius:8px;text-align:center;">
+                <i class="fas fa-file-pdf" style="font-size:2rem;color:var(--danger);"></i>
+                <p style="font-size:0.85rem;margin-top:4px;">${a.fileName}</p>
+            </div>`;
+        }
+
+        return `<div class="arsip-detail" style="margin-bottom:16px;border:1px solid var(--border);padding:16px;border-radius:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+                <div>
+                    <strong style="color:var(--primary);font-size:1.05rem;">${a.bulan} ${a.tahun}</strong>
+                    <p style="font-size:0.85rem;color:var(--text-light);margin-top:4px;">
+                        <i class="fas fa-file"></i> ${a.fileName}<br>
+                        <i class="fas fa-calendar"></i> Diupload: ${a.uploadedAt}
+                    </p>
+                    ${preview}
+                </div>
+                <div style="display:flex;gap:8px;flex-shrink:0;">
+                    <a href="${a.fileData}" download="${a.fileName}" class="btn btn-primary btn-sm" style="text-decoration:none;"><i class="fas fa-download"></i> Download</a>
+                    <button class="btn btn-danger btn-sm" onclick="deleteArsip(${a.id})"><i class="fas fa-trash"></i> Hapus</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ===================== PDF GENERATION: REPORT =====================
+async function downloadReportPDF() {
+    if (dbData.length === 0) {
+        alert('Tidak ada data untuk di-generate PDF. Silakan input data di Database terlebih dahulu.');
+        return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    const calc = calculateTax(dbData);
+
+    // Header
+    doc.setFillColor(30, 64, 175);
+    doc.rect(0, 0, 210, 35, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(18);
+    doc.setFont(undefined, 'bold');
+    doc.text('LAPORAN PPh FINAL UMKM', 105, 18, { align: 'center' });
+    doc.setFontSize(10);
+    doc.setFont(undefined, 'normal');
+    doc.text('Tax Nyaman — Aplikasi Pajak UMKM', 105, 26, { align: 'center' });
+
+    let y = 45;
+
+    // Identity
+    doc.setTextColor(30, 64, 175);
+    doc.setFontSize(12);
+    doc.setFont(undefined, 'bold');
+    doc.text('IDENTITAS WAJIB PAJAK & USAHA', 14, y);
+    doc.setFont(undefined, 'normal');
+    y += 6;
+
+    doc.setTextColor(80, 80, 80);
+    doc.setFontSize(9);
+    const idRows = [
+        ['Nama WP', identityData.namaWP || '-'],
+        ['NIK', identityData.nik || '-'],
+        ['NPWP', identityData.npwp || '-'],
+        ['Alamat WP', identityData.alamatWP || '-'],
+        ['No. Telepon', identityData.telepon || '-'],
+        ['Email', identityData.email || '-'],
+        ['Nama Usaha', identityData.namaUsaha || '-'],
+        ['Jenis Usaha', identityData.jenisUsaha || '-'],
+        ['Alamat Usaha', identityData.alamatUsaha || '-'],
+        ['Platform', identityData.platformUsaha || '-'],
+        ['Tahun Terdaftar / Mulai Menggunakan PPh Final UMKM', identityData.tahunMulaiUsaha || '-'],
+    ];
+
+    doc.autoTable({
+        startY: y,
+        head: [['Field', 'Nilai']],
+        body: idRows,
+        theme: 'grid',
+        headStyles: { fillColor: [241, 245, 249], textColor: [30, 64, 175], fontSize: 9, fontStyle: 'bold', halign: 'center' },
+        bodyStyles: { fontSize: 9 },
+        columnStyles: {
+            0: { fontStyle: 'bold', cellWidth: 40, halign: 'center' },
+            1: { halign: 'center' }
+        },
+        margin: { left: 14, right: 14 }
+    });
+    y = doc.lastAutoTable.finalY + 8;
+
+    // Monthly details
+    doc.setTextColor(30, 64, 175);
+    doc.setFontSize(12);
+    doc.setFont(undefined, 'bold');
+    doc.text('RINCIAN PERHITUNGAN BULANAN', 14, y);
+    doc.setFont(undefined, 'normal');
+    y += 6;
+
+    const monthRows = calc.details.map(d => [
+        d.bulan,
+        formatRupiah(d.omzet),
+        formatRupiah(d.biaya),
+        formatRupiah(d.taxable),
+        formatRupiah(d.tax),
+        d.status,
+        d.memo || d.catatan || '-'
+    ]);
+
+    doc.autoTable({
+        startY: y,
+        head: [['Bulan', 'Omzet', 'Biaya Ops', 'Kena Pajak', 'PPh Final', 'Status', 'Catatan']],
+        body: monthRows,
+        theme: 'grid',
+        headStyles: { fillColor: [30, 64, 175], textColor: 255, fontSize: 8, fontStyle: 'bold', halign: 'center' },
+        bodyStyles: { fontSize: 8 },
+        columnStyles: {
+            0: { cellWidth: 22, halign: 'center' },
+            5: { cellWidth: 35, halign: 'center' },
+            6: { cellWidth: 'auto', halign: 'center' }
+        },
+        margin: { left: 14, right: 14 }
+    });
+    y = doc.lastAutoTable.finalY + 8;
+
+    // Summary
+    doc.setTextColor(30, 64, 175);
+    doc.setFontSize(12);
+    doc.setFont(undefined, 'bold');
+    doc.text('RINGKASAN PERHITUNGAN', 14, y);
+    doc.setFont(undefined, 'normal');
+    y += 6;
+
+    const sumRows = [
+        ['Total Omzet Tahunan', formatRupiah(calc.totalOmzet)],
+        ['Total Biaya Operasional', formatRupiah(dbData.reduce((a, b) => a + parseNum(b.biaya), 0))],
+        ['Omzet Tidak Kena Pajak', formatRupiah(AMBANG)],
+        ['Omzet Kena Pajak', formatRupiah(calc.totalTaxable)],
+        ['Total PPh Final Terutang', formatRupiah(calc.totalTax)],
+        ['Status Pembayaran', calc.details.some(d => d.status === 'Pajak Terutang / Belum Bayar') ? 'Ada yang Belum Bayar' : 'Semua Lunas'],
+    ];
+
+    doc.autoTable({
+        startY: y,
+        head: [['Keterangan', 'Nilai']],
+        body: sumRows,
+        theme: 'grid',
+        headStyles: { fillColor: [241, 245, 249], textColor: [30, 64, 175], fontSize: 9, fontStyle: 'bold', halign: 'center' },
+        bodyStyles: { fontSize: 9 },
+        columnStyles: {
+            0: { fontStyle: 'bold', cellWidth: 60, halign: 'center' },
+            1: { halign: 'center' }
+        },
+        margin: { left: 14, right: 14 }
+    });
+    y = doc.lastAutoTable.finalY + 10;
+
+    // Signature area
+    y += 12;
+    // Check if we need a new page for signature
+    if (y > 240) {
+        doc.addPage();
+        y = 40;
+    }
+
+    // Signature box on the right
+    const sigX = 120;
+    doc.setTextColor(80, 80, 80);
+    doc.setFontSize(9);
+    doc.setFont(undefined, 'normal');
+    doc.text('Tanggal Cetak: ' + todayStr(), sigX, y);
+
+    y += 25;
+    // Signature line
+    doc.setDrawColor(50, 50, 50);
+    doc.setLineWidth(0.5);
+    doc.line(sigX, y, sigX + 70, y);
+
+    y += 6;
+    doc.setTextColor(30, 30, 30);
+    doc.setFontSize(10);
+    doc.setFont(undefined, 'bold');
+    doc.text(identityData.namaWP || '-', sigX + 35, y, { align: 'center' });
+
+    y += 5;
+    doc.setTextColor(100, 100, 100);
+    doc.setFontSize(8);
+    doc.setFont(undefined, 'normal');
+    doc.text('Pelaku Wajib Pajak', sigX + 35, y, { align: 'center' });
+
+    // Footer
+    doc.setFontSize(8);
+    doc.setTextColor(150, 150, 150);
+    doc.text('Sumber: PP 23/2018 tentang PPh Final UMKM jo PP 55/2022 | Direktorat Jenderal Pajak (DJP) Indonesia', 105, 285, { align: 'center' });
+    doc.text('Dibuat dengan aplikasi Tax Nyaman | Tax Nyaman bukan sistem pembayaran pajak.', 105, 290, { align: 'center' });
+    doc.text('Pembayaran pajak dilakukan melalui kanal resmi DJP/Coretax.', 105, 295, { align: 'center' });
+
+    doc.save('Tax Nyaman_Report_PPh_Final_UMKM.pdf');
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', function () {
+    // Check for existing session
+    if (loadCurrentUser()) {
+        initUserData();
+        showMainApp();
+    } else {
+        document.getElementById('authScreen').style.display = 'flex';
+        document.getElementById('mainApp').style.display = 'none';
+    }
+
+    // Initialize simulation data
+    dbData.forEach(d => { simData[d.bulan] = parseNum(d.omzet); });
+});
+</script>
+
+<!-- ============================================================
+     SCRIPT FITUR BARU: OMZET HARIAN, BIAYA OPERASIONAL, PROFIT,
+     RINGKASAN KEUANGAN, LAPORAN & GRAFIK BULANAN.
+     Bersifat ADITIF — tidak mengubah fungsi/alur/UI yang sudah ada.
+     ============================================================ -->
+<script>
+// ===================== STATE (BARU) =====================
+let omzetHarianData = [];
+let biayaOpsData = [];
+let keuanganChartInstance = null;
+
+// ===================== HELPER (BARU) =====================
+function khEscapeHtml(t){ const d = document.createElement('div'); d.textContent = (t == null ? '' : String(t)); return d.innerHTML; }
+function khFormatTanggal(s){
+    if(!s) return '-';
+    const p = String(s).split('-');
+    if(p.length !== 3) return s;
+    const bln = bulanList[parseInt(p[1],10)-1] || p[1];
+    return parseInt(p[2],10) + ' ' + bln + ' ' + p[0];
+}
+function khMonthLabel(key){
+    const p = String(key).split('-');
+    const bln = bulanList[parseInt(p[1],10)-1] || p[1];
+    return bln + ' ' + p[0];
+}
+function khSetText(id, val){ const el = document.getElementById(id); if(el) el.textContent = val; }
+
+// ===================== LOAD DATA (BARU) =====================
+function loadKeuanganData(){
+    try { omzetHarianData = loadFromStorage('omzet_harian', []); if(!Array.isArray(omzetHarianData)) omzetHarianData = []; }
+    catch(e){ omzetHarianData = []; }
+    try { biayaOpsData = loadFromStorage('biaya_ops', []); if(!Array.isArray(biayaOpsData)) biayaOpsData = []; }
+    catch(e){ biayaOpsData = []; }
+}
+
+// ===================== OMZET HARIAN (BARU) =====================
+function saveOmzetHarian(e){
+    e.preventDefault();
+    const tanggal = document.getElementById('ohTanggal').value;
+    const omzetRaw = document.getElementById('ohOmzet').value;
+    const keterangan = document.getElementById('ohKeterangan').value.trim();
+    const editId = document.getElementById('ohEditId').value;
+
+    // ---- Validasi ----
+    if(!tanggal){ alert('Tanggal wajib diisi.'); return; }
+    if(omzetRaw === ''){ alert('Omzet harian wajib diisi dan tidak boleh kosong.'); return; }
+    const omzet = parseNum(omzetRaw);
+    if(omzet < 0){ alert('Nominal omzet tidak boleh negatif.'); return; }
+
+    if(editId){
+        const idx = omzetHarianData.findIndex(d => d.id === editId);
+        if(idx > -1) omzetHarianData[idx] = Object.assign({}, omzetHarianData[idx], { tanggal, omzet, keterangan });
+    } else {
+        omzetHarianData.push({ id: generateId(), tanggal, omzet, keterangan });
+    }
+    saveToStorage('omzet_harian', omzetHarianData);
+    cancelEditOmzetHarian();
+    renderOmzetHarian();
+    renderKeuangan(); // akumulasi omzet bulanan & profit otomatis diperbarui
+}
+function editOmzetHarian(id){
+    const d = omzetHarianData.find(x => x.id === id);
+    if(!d) return;
+    document.getElementById('ohTanggal').value = d.tanggal || '';
+    document.getElementById('ohOmzet').value = d.omzet;
+    document.getElementById('ohKeterangan').value = d.keterangan || '';
+    document.getElementById('ohEditId').value = d.id;
+    document.getElementById('ohSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Update Omzet';
+    document.getElementById('ohCancelBtn').style.display = 'inline-flex';
+    document.getElementById('ohTanggal').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function cancelEditOmzetHarian(){
+    document.getElementById('omzetHarianForm').reset();
+    document.getElementById('ohEditId').value = '';
+    document.getElementById('ohSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Simpan Omzet';
+    document.getElementById('ohCancelBtn').style.display = 'none';
+}
+function deleteOmzetHarian(id){
+    if(!confirm('Hapus catatan omzet harian ini? Omzet bulanan akan otomatis diperbarui.')) return;
+    omzetHarianData = omzetHarianData.filter(d => d.id !== id);
+    saveToStorage('omzet_harian', omzetHarianData);
+    renderOmzetHarian();
+    renderKeuangan();
+}
+function renderOmzetHarian(){
+    const table = document.getElementById('omzetHarianTable');
+    const tbody = table ? table.querySelector('tbody') : null;
+    const empty = document.getElementById('ohEmpty');
+    if(!tbody) return;
+
+    const dateInput = document.getElementById('ohTanggal');
+    if(dateInput && !dateInput.value && !document.getElementById('ohEditId').value) dateInput.value = todayStr();
+
+    const sorted = omzetHarianData.slice().sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+    if(sorted.length === 0){
+        tbody.innerHTML = '';
+        if(empty) empty.style.display = 'block';
+        table.style.display = 'none';
+        return;
+    }
+    if(empty) empty.style.display = 'none';
+    table.style.display = '';
+    tbody.innerHTML = sorted.map(d => `<tr>
+        <td>${khFormatTanggal(d.tanggal)}</td>
+        <td>${formatRupiah(d.omzet)}</td>
+        <td>${d.keterangan ? khEscapeHtml(d.keterangan) : '<span style="color:var(--text-light);">-</span>'}</td>
+        <td class="no-print"><div class="action-btns">
+            <button class="btn btn-secondary btn-sm" onclick="editOmzetHarian('${d.id}')"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteOmzetHarian('${d.id}')"><i class="fas fa-trash-alt"></i></button>
+        </div></td>
+    </tr>`).join('');
+}
+
+// ===================== BIAYA OPERASIONAL (BARU) =====================
+function saveBiayaOps(e){
+    e.preventDefault();
+    const tanggal = document.getElementById('boTanggal').value;
+    const nama = document.getElementById('boNama').value.trim();
+    const kategori = document.getElementById('boKategori').value;
+    const nominalRaw = document.getElementById('boNominal').value;
+    const keterangan = document.getElementById('boKeterangan').value.trim();
+    const editId = document.getElementById('boEditId').value;
+
+    // ---- Validasi ----
+    if(!tanggal){ alert('Tanggal wajib diisi.'); return; }
+    if(!nama){ alert('Nama biaya wajib diisi dan tidak boleh kosong.'); return; }
+    if(!kategori){ alert('Kategori biaya wajib dipilih.'); return; }
+    if(nominalRaw === ''){ alert('Nominal biaya wajib diisi dan tidak boleh kosong.'); return; }
+    const nominal = parseNum(nominalRaw);
+    if(nominal < 0){ alert('Nominal biaya tidak boleh negatif.'); return; }
+
+    if(editId){
+        const idx = biayaOpsData.findIndex(d => d.id === editId);
+        if(idx > -1) biayaOpsData[idx] = Object.assign({}, biayaOpsData[idx], { tanggal, nama, kategori, nominal, keterangan });
+    } else {
+        biayaOpsData.push({ id: generateId(), tanggal, nama, kategori, nominal, keterangan });
+    }
+    saveToStorage('biaya_ops', biayaOpsData);
+    cancelEditBiayaOps();
+    renderBiayaOps();
+    renderKeuangan(); // profit otomatis diperbarui
+    recomputeDbBiayaFromItemized();   // selaraskan field biaya di Database
+    if (typeof renderDatabase === 'function') renderDatabase();
+}
+function editBiayaOps(id){
+    const d = biayaOpsData.find(x => x.id === id);
+    if(!d) return;
+    document.getElementById('boTanggal').value = d.tanggal || '';
+    document.getElementById('boNama').value = d.nama || '';
+    document.getElementById('boKategori').value = d.kategori || '';
+    document.getElementById('boNominal').value = d.nominal;
+    document.getElementById('boKeterangan').value = d.keterangan || '';
+    document.getElementById('boEditId').value = d.id;
+    document.getElementById('boSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Update Biaya';
+    document.getElementById('boCancelBtn').style.display = 'inline-flex';
+    document.getElementById('boTanggal').scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function cancelEditBiayaOps(){
+    document.getElementById('biayaOpsForm').reset();
+    document.getElementById('boEditId').value = '';
+    document.getElementById('boSubmitBtn').innerHTML = '<i class="fas fa-save"></i> Simpan Biaya';
+    document.getElementById('boCancelBtn').style.display = 'none';
+}
+function deleteBiayaOps(id){
+    if(!confirm('Hapus catatan biaya operasional ini? Profit akan otomatis diperbarui.')) return;
+    biayaOpsData = biayaOpsData.filter(d => d.id !== id);
+    saveToStorage('biaya_ops', biayaOpsData);
+    renderBiayaOps();
+    renderKeuangan();
+    recomputeDbBiayaFromItemized();   // selaraskan field biaya di Database
+    if (typeof renderDatabase === 'function') renderDatabase();
+}
+function renderBiayaOps(){
+    const table = document.getElementById('biayaOpsTable');
+    const tbody = table ? table.querySelector('tbody') : null;
+    const empty = document.getElementById('boEmpty');
+    if(!tbody) return;
+
+    const dateInput = document.getElementById('boTanggal');
+    if(dateInput && !dateInput.value && !document.getElementById('boEditId').value) dateInput.value = todayStr();
+
+    const sorted = biayaOpsData.slice().sort((a,b) => String(b.tanggal).localeCompare(String(a.tanggal)));
+    if(sorted.length === 0){
+        tbody.innerHTML = '';
+        if(empty) empty.style.display = 'block';
+        table.style.display = 'none';
+        return;
+    }
+    if(empty) empty.style.display = 'none';
+    table.style.display = '';
+    tbody.innerHTML = sorted.map(d => `<tr>
+        <td>${khFormatTanggal(d.tanggal)}</td>
+        <td>${khEscapeHtml(d.nama)}</td>
+        <td><span class="badge badge-blue">${khEscapeHtml(d.kategori)}</span></td>
+        <td>${formatRupiah(d.nominal)}</td>
+        <td>${d.keterangan ? khEscapeHtml(d.keterangan) : '<span style="color:var(--text-light);">-</span>'}</td>
+        <td class="no-print"><div class="action-btns">
+            <button class="btn btn-secondary btn-sm" onclick="editBiayaOps('${d.id}')"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-danger btn-sm" onclick="deleteBiayaOps('${d.id}')"><i class="fas fa-trash-alt"></i></button>
+        </div></td>
+    </tr>`).join('');
+}
+
+// ===================== AKUMULASI BULANAN & PROFIT (BARU) =====================
+function getMonthlyKeuangan(){
+    const map = {}; // 'YYYY-MM' -> { omzet, biaya }
+    omzetHarianData.forEach(d => {
+        const k = String(d.tanggal || '').slice(0,7);
+        if(!k) return;
+        if(!map[k]) map[k] = { omzet:0, biaya:0 };
+        map[k].omzet += parseNum(d.omzet);
+    });
+    biayaOpsData.forEach(d => {
+        const k = String(d.tanggal || '').slice(0,7);
+        if(!k) return;
+        if(!map[k]) map[k] = { omzet:0, biaya:0 };
+        map[k].biaya += parseNum(d.nominal);
+    });
+    return Object.keys(map).sort().map(k => ({
+        key: k,
+        label: khMonthLabel(k),
+        omzet: map[k].omzet,
+        biaya: map[k].biaya,
+        profit: map[k].omzet - map[k].biaya
+    }));
+}
+
+// ===================== RINGKASAN + LAPORAN + GRAFIK (BARU) =====================
+function renderKeuangan(){
+    const today = todayStr();
+    const thisMonth = today.slice(0,7);
+
+    const omzetHariIni = omzetHarianData
+        .filter(d => d.tanggal === today)
+        .reduce((s,d) => s + parseNum(d.omzet), 0);
+    const omzetBulanIni = omzetHarianData
+        .filter(d => String(d.tanggal || '').slice(0,7) === thisMonth)
+        .reduce((s,d) => s + parseNum(d.omzet), 0);
+    const biayaBulanIni = biayaOpsData
+        .filter(d => String(d.tanggal || '').slice(0,7) === thisMonth)
+        .reduce((s,d) => s + parseNum(d.nominal), 0);
+    const profitBulanIni = omzetBulanIni - biayaBulanIni;
+
+    khSetText('kOmzetHariIni', formatRupiah(omzetHariIni));
+    khSetText('kOmzetBulanIni', formatRupiah(omzetBulanIni));
+    khSetText('kBiayaBulanIni', formatRupiah(biayaBulanIni));
+    khSetText('kProfitBulanIni', formatRupiah(profitBulanIni));
+
+    // Laporan bulanan
+    const monthly = getMonthlyKeuangan();
+    const table = document.getElementById('laporanKeuanganTable');
+    const tbody = table ? table.querySelector('tbody') : null;
+    const empty = document.getElementById('kEmpty');
+    if(tbody){
+        if(monthly.length === 0){
+            tbody.innerHTML = '';
+            if(empty) empty.style.display = 'block';
+            table.style.display = 'none';
+        } else {
+            if(empty) empty.style.display = 'none';
+            table.style.display = '';
+            tbody.innerHTML = monthly.map(m => `<tr>
+                <td><strong>${m.label}</strong></td>
+                <td>${formatRupiah(m.omzet)}</td>
+                <td>${formatRupiah(m.biaya)}</td>
+                <td style="font-weight:700;color:${m.profit >= 0 ? 'var(--success)' : 'var(--danger)'};">${formatRupiah(m.profit)}</td>
+            </tr>`).join('');
+        }
+    }
+
+    renderKeuanganChart(monthly);
+}
+function renderKeuanganChart(monthly){
+    const canvas = document.getElementById('keuanganChart');
+    if(!canvas || typeof Chart === 'undefined') return;
+    const ctx = canvas.getContext('2d');
+    const labels = monthly.map(m => m.label);
+    if(keuanganChartInstance) keuanganChartInstance.destroy();
+    keuanganChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels,
+            datasets: [
+                { label:'Omzet Bulanan', data: monthly.map(m=>m.omzet), backgroundColor:'rgba(59,130,246,0.7)', borderColor:'rgb(59,130,246)', borderWidth:1 },
+                { label:'Biaya Operasional', data: monthly.map(m=>m.biaya), backgroundColor:'rgba(217,119,6,0.7)', borderColor:'rgb(217,119,6)', borderWidth:1 },
+                { label:'Profit Bulanan', data: monthly.map(m=>m.profit), backgroundColor:'rgba(5,150,105,0.7)', borderColor:'rgb(5,150,105)', borderWidth:1 }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: { y: { ticks: { callback: v => 'Rp ' + (v/1000000).toFixed(1) + 'Jt' } } },
+            plugins: {
+                tooltip: { callbacks: { label: function(c){ return c.dataset.label + ': ' + formatRupiah(c.raw); } } }
+            }
+        }
+    });
+}
+
+// ===================== SINKRONISASI BIAYA: MENU BARU -> FIELD DATABASE (BARU) =====================
+function khDbMonthKey(bulan, tahun){
+    const idx = bulanList.indexOf(bulan);
+    const th = tahun || '2026';
+    if(idx < 0 || !th) return '';
+    return String(th) + '-' + String(idx + 1).padStart(2, '0');
+}
+function getItemizedBiayaForMonth(monthKey){
+    if(!monthKey) return 0;
+    return biayaOpsData
+        .filter(d => String(d.tanggal || '').slice(0,7) === monthKey)
+        .reduce((s, d) => s + parseNum(d.nominal), 0);
+}
+// Mengisi field biaya (read-only) di form Database sesuai bulan & tahun terpilih
+function syncDbBiayaField(){
+    const bulanEl = document.getElementById('bulan');
+    const tahunEl = document.getElementById('tahunPajak');
+    const biayaEl = document.getElementById('biaya');
+    if(!bulanEl || !tahunEl || !biayaEl) return;
+    const key = khDbMonthKey(bulanEl.value, tahunEl.value);
+    biayaEl.value = key ? getItemizedBiayaForMonth(key) : '';
+}
+// Menyelaraskan biaya pada SEMUA record Database dengan total biaya operasional terinci
+function recomputeDbBiayaFromItemized(){
+    if(!Array.isArray(dbData) || dbData.length === 0) return;
+    let changed = false;
+    dbData.forEach(rec => {
+        const total = getItemizedBiayaForMonth(khDbMonthKey(rec.bulan, rec.tahun));
+        if(parseNum(rec.biaya) !== total){ rec.biaya = total; changed = true; }
+    });
+    if(changed) saveToStorage('db', dbData);
+}
+
+// ===================== SINKRONISASI OMZET: OMZET HARIAN -> OMZET BULANAN DATABASE (BARU) =====================
+// Total omzet harian yang terakumulasi untuk satu bulan ('YYYY-MM')
+function getItemizedOmzetForMonth(monthKey){
+    if(!monthKey) return 0;
+    return omzetHarianData
+        .filter(d => String(d.tanggal || '').slice(0,7) === monthKey)
+        .reduce((s, d) => s + parseNum(d.omzet), 0);
+}
+// Apakah ada catatan omzet harian pada bulan tersebut
+function hasOmzetHarianForMonth(monthKey){
+    if(!monthKey) return false;
+    return omzetHarianData.some(d => String(d.tanggal || '').slice(0,7) === monthKey);
+}
+// Mengisi field Omzet Bulanan (Database) sesuai bulan & tahun terpilih.
+// Bila ada data omzet harian: terisi otomatis (read-only). Bila tidak: tetap dapat diisi manual.
+function syncDbOmzetField(){
+    const bulanEl = document.getElementById('bulan');
+    const tahunEl = document.getElementById('tahunPajak');
+    const omzetEl = document.getElementById('omzet');
+    if(!bulanEl || !tahunEl || !omzetEl) return;
+    const key = khDbMonthKey(bulanEl.value, tahunEl.value);
+    if(key && hasOmzetHarianForMonth(key)){
+        omzetEl.value = getItemizedOmzetForMonth(key);
+        omzetEl.setAttribute('readonly', 'readonly');
+        omzetEl.style.background = '#f8fafc';
+    } else {
+        omzetEl.removeAttribute('readonly');
+        omzetEl.style.background = '';
+    }
+}
+// Menyelaraskan omzet pada record Database yang memiliki data omzet harian terinci.
+// Bulan tanpa data omzet harian tidak diubah (tetap memakai omzet manual).
+function recomputeDbOmzetFromHarian(){
+    if(!Array.isArray(dbData) || dbData.length === 0) return;
+    let changed = false;
+    dbData.forEach(rec => {
+        const key = khDbMonthKey(rec.bulan, rec.tahun);
+        if(hasOmzetHarianForMonth(key)){
+            const total = getItemizedOmzetForMonth(key);
+            if(parseNum(rec.omzet) !== total){ rec.omzet = total; changed = true; }
+        }
+    });
+    if(changed) saveToStorage('db', dbData);
+}
+
+// ===================== INTEGRASI (membungkus fungsi lama, tanpa mengubahnya) =====================
+if (typeof initUserData === 'function') {
+    const _khOrigInitUserData = initUserData;
+    initUserData = function(){
+        _khOrigInitUserData();
+        loadKeuanganData();
+        recomputeDbBiayaFromItemized(); // selaraskan biaya Database dari data terinci
+        recomputeDbOmzetFromHarian();   // selaraskan omzet Database dari omzet harian
+        renderOmzetHarian();
+        renderBiayaOps();
+        renderKeuangan();
+        if (typeof renderDatabase === 'function') renderDatabase();
+        syncDbBiayaField();
+        syncDbOmzetField();
+    };
+}
+if (typeof showSection === 'function') {
+    const _khOrigShowSection = showSection;
+    showSection = function(id, btn){
+        _khOrigShowSection(id, btn);
+        if(id === 'omzetharian') renderOmzetHarian();
+        else if(id === 'biayaops') renderBiayaOps();
+        else if(id === 'keuangan') renderKeuangan();
+        else if(id === 'database'){
+            recomputeDbBiayaFromItemized();
+            recomputeDbOmzetFromHarian();
+            if (typeof renderDatabase === 'function') renderDatabase();
+            syncDbBiayaField();
+            syncDbOmzetField();
+        }
+    };
+}
+// Field omzet & biaya Database otomatis mengikuti bulan/tahun yang dipilih
+(function(){
+    const bulanEl = document.getElementById('bulan');
+    const tahunEl = document.getElementById('tahunPajak');
+    function syncBoth(){ syncDbBiayaField(); syncDbOmzetField(); }
+    if(bulanEl) bulanEl.addEventListener('change', syncBoth);
+    if(tahunEl) tahunEl.addEventListener('change', syncBoth);
+})();
+// Saat omzet harian disimpan/dihapus, omzet bulanan Database ikut tersinkron otomatis
+if (typeof saveOmzetHarian === 'function') {
+    const _khOrigSaveOmzetHarian = saveOmzetHarian;
+    saveOmzetHarian = function(e){
+        _khOrigSaveOmzetHarian(e);
+        recomputeDbOmzetFromHarian();
+        if (typeof renderDatabase === 'function') renderDatabase();
+        syncDbOmzetField();
+    };
+}
+if (typeof deleteOmzetHarian === 'function') {
+    const _khOrigDeleteOmzetHarian = deleteOmzetHarian;
+    deleteOmzetHarian = function(id){
+        _khOrigDeleteOmzetHarian(id);
+        recomputeDbOmzetFromHarian();
+        if (typeof renderDatabase === 'function') renderDatabase();
+        syncDbOmzetField();
+    };
+}
+</script>
+</body>
+</html>
